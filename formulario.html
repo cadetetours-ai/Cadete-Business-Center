@@ -91,12 +91,8 @@
     <h1>Cadete Business Center</h1>
     <p>Preencha os dados para solicitar o serviço pretendido.</p>
 
-    <form action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="79503f2d-09c2-4b40-ab21-8a33a8466864">
-      <input type="hidden" name="subject" value="Novo pedido - Cadete Business Center">
-      <input type="hidden" name="from_name" value="Cadete Business Center">
-      <input type="hidden" name="redirect" value="https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html">
-
+    <form id="pedidoForm">
+      
       <label>Nome completo *</label>
       <input type="text" name="name" required>
 
@@ -200,32 +196,87 @@
     </a>
   </div>
 
-  <script>
-    const servico = document.getElementById("servico");
-    const preco = document.getElementById("preco");
-    const precoCampo = document.getElementById("precoCampo");
-    const comprovativo = document.getElementById("comprovativo");
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-    function actualizarPreco() {
-      const opcao = servico.options[servico.selectedIndex];
-      const valor = opcao.getAttribute("data-preco");
-      const nomeServico = servico.value;
+<script>
+  emailjs.init({
+    publicKey: "UD-CsU6oP9KlTNf1W"
+  });
 
-      if (valor) {
-        preco.textContent = valor + " MT";
-        precoCampo.value = valor + " MT";
+  const servico = document.getElementById("servico");
+  const preco = document.getElementById("preco");
+  const precoCampo = document.getElementById("precoCampo");
+  const comprovativo = document.getElementById("comprovativo");
+  const formulario = document.getElementById("pedidoForm");
 
-        const mensagem = "Olá, Cadete Business Center. Pretendo enviar o comprovativo de pagamento do serviço: "
-          + nomeServico + ". Valor: " + valor + " MT. Nome do cliente: ";
-        comprovativo.href = "https://wa.me/258875058349?text=" + encodeURIComponent(mensagem);
-      } else {
-        preco.textContent = "Seleccione um serviço";
-        precoCampo.value = "";
-        comprovativo.href = "https://wa.me/258875058349";
-      }
+  function actualizarPreco() {
+    const opcao = servico.options[servico.selectedIndex];
+    const valor = opcao.getAttribute("data-preco");
+    const nomeServico = servico.value;
+
+    if (valor) {
+      preco.textContent = valor + " MT";
+      precoCampo.value = valor + " MT";
+
+      const mensagem = "Olá, Cadete Business Center. Pretendo enviar o comprovativo de pagamento do serviço: "
+        + nomeServico + ". Valor: " + valor + " MT. Nome do cliente: ";
+
+      comprovativo.href = "https://wa.me/258875058349?text="
+        + encodeURIComponent(mensagem);
+    } else {
+      preco.textContent = "Seleccione um serviço";
+      precoCampo.value = "";
+      comprovativo.href = "https://wa.me/258875058349";
     }
+  }
 
-    servico.addEventListener("change", actualizarPreco);
-  </script>
+  servico.addEventListener("change", actualizarPreco);
+
+  formulario.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const dados = new FormData(formulario);
+
+    const parametros = {
+      nome: dados.get("name"),
+      email: dados.get("email") || "Não indicado",
+      whatsapp: dados.get("telefone"),
+      servico: dados.get("servico"),
+      data: new Date().toLocaleString("pt-MZ"),
+      mensagem:
+        "Localização: " + (dados.get("localizacao") || "Não indicada") +
+        "\nPreço: " + (dados.get("preco") || "Não indicado") +
+        "\nPagamento: " + (dados.get("metodo_pagamento") || "Não indicado") +
+        "\nEscolaridade: " + (dados.get("escolaridade") || "Não indicada") +
+        "\nExperiência: " + (dados.get("experiencia") || "Não indicada") +
+        "\nCompetências: " + (dados.get("competencias") || "Não indicadas") +
+        "\nEmpresa/Vaga: " + (dados.get("empresa_vaga") || "Não indicada") +
+        "\nInformações adicionais: " + (dados.get("mensagem") || "Nenhuma") +
+        "\nForma de entrega: " + (dados.get("entrega") || "Não indicada")
+    };
+
+    const botao = formulario.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    botao.textContent = "A enviar pedido...";
+
+    try {
+      await emailjs.send(
+        "service_gqrwdos",
+        "template_umslsxa",
+        parametros
+      );
+
+      window.location.href =
+        "https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
+
+    } catch (erro) {
+      console.error("Erro EmailJS:", erro);
+      alert("Não foi possível enviar o pedido. Tente novamente ou contacte-nos pelo WhatsApp.");
+
+      botao.disabled = false;
+      botao.textContent = "Enviar Pedido";
+    }
+  });
+</script>
 </body>
 </html>
