@@ -58,6 +58,17 @@
       border-radius: 7px;
     }
     .nota { color: #555; font-size: 14px; }
+    .preco-box {
+      margin-top: 18px;
+      padding: 18px;
+      background: #edf4fb;
+      border-left: 5px solid #e0b443;
+      border-radius: 7px;
+    }
+    .preco-box strong {
+      font-size: 25px;
+      color: #123c70;
+    }
   </style>
 </head>
 <body>
@@ -84,14 +95,20 @@
       <input type="text" name="localizacao">
 
       <label>Serviço pretendido *</label>
-      <select name="servico" required>
+      <select name="servico" id="servico" required>
         <option value="">Seleccione um serviço</option>
-        <option>CV profissional</option>
-        <option>Carta de pedido de emprego</option>
-        <option>Cover Letter</option>
-        <option>Actualização de CV</option>
-        <option>CV + Carta</option>
+        <option value="CV Profissional" data-preco="250">CV Profissional</option>
+        <option value="Carta de Pedido de Emprego" data-preco="150">Carta de Pedido de Emprego</option>
+        <option value="Carta de Apresentação" data-preco="150">Carta de Apresentação</option>
+        <option value="Actualização de CV" data-preco="150">Actualização de CV</option>
+        <option value="CV + Carta" data-preco="350">CV + Carta</option>
       </select>
+
+      <div class="preco-box" aria-live="polite">
+        <p>Preço do serviço seleccionado:</p>
+        <strong id="preco">Seleccione um serviço</strong>
+        <input type="hidden" name="preco" id="precoCampo" value="">
+      </div>
 
       <label>Nível de escolaridade</label>
       <input type="text" name="escolaridade">
@@ -115,9 +132,10 @@
         <option>WhatsApp e E-mail</option>
       </select>
 
-      <p class="nota">
-        Após recebermos o seu pedido, confirmaremos o preço e os dados de pagamento.
-        O trabalho começará depois da confirmação do pagamento.
+      <p class="nota" style="margin-top:18px;">
+        O preço apresentado corresponde ao serviço seleccionado.
+        O pagamento é efectuado antes do início do trabalho.
+        Após a confirmação do pagamento, iniciaremos a preparação do documento.
       </p>
 
       <button type="submit">Enviar Pedido</button>
@@ -127,5 +145,24 @@
       Contactar pelo WhatsApp
     </a>
   </div>
+
+  <script>
+    const servico = document.getElementById("servico");
+    const preco = document.getElementById("preco");
+    const precoCampo = document.getElementById("precoCampo");
+
+    servico.addEventListener("change", function () {
+      const opcao = servico.options[servico.selectedIndex];
+      const valor = opcao.getAttribute("data-preco");
+
+      if (valor) {
+        preco.textContent = valor + " MT";
+        precoCampo.value = valor + " MT";
+      } else {
+        preco.textContent = "Seleccione um serviço";
+        precoCampo.value = "";
+      }
+    });
+  </script>
 </body>
 </html>
