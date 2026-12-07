@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Serviços | Cadete Business Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#26364a}
+header{background:#102c50;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;color:#e0b443}
+header p{margin-bottom:0}
+.container{max-width:760px;margin:30px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 15px #0001}
+h2{color:#163b63}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd4df;border-radius:6px;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{background:#d6a52d;color:#102c50;border:0;padding:15px;width:100%;font-size:16px;font-weight:bold;border-radius:6px;margin-top:22px;cursor:pointer}
+.note{background:#edf3f9;padding:14px;border-radius:7px;margin-top:20px;font-size:14px}
+footer{text-align:center;padding:25px;background:#102c50;color:white;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CADETE BUSINESS CENTER</h1>
+<p>Soluções inteligentes para o seu sucesso.</p>
+</header>
+
+<div class="container">
+<h2>Formulário de Pedido de Serviços</h2>
+<p>Preencha os campos abaixo para solicitar o seu serviço.</p>
+
+<form action="https://formsubmit.co/cadetebusiness.c@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="Novo pedido - Cadete Business Center">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+
+<label>Nome completo *</label>
+<input type="text" name="Nome completo" required>
+
+<label>Telefone / WhatsApp *</label>
+<input type="tel" name="Telefone" placeholder="+258..." required>
+
+<label>Endereço de e-mail *</label>
+<input type="email" name="Email do cliente" required>
+
+<label>Província e cidade *</label>
+<input type="text" name="Localização" required>
+
+<label>Serviço pretendido *</label>
+<select name="Serviço solicitado" required>
+<option value="">Seleccione um serviço</option>
+<option>CV profissional</option>
+<option>Carta de pedido de emprego</option>
+<option>Carta de apresentação</option>
+<option>CV + Carta de pedido de emprego</option>
+<option>Actualização de CV</option>
+</select>
+
+<label>Formação académica</label>
+<textarea name="Formação académica" placeholder="Indique os seus estudos, cursos e qualificações."></textarea>
+
+<label>Experiência profissional</label>
+<textarea name="Experiência profissional" placeholder="Indique empresas, funções e períodos de trabalho."></textarea>
+
+<label>Competências e conhecimentos</label>
+<textarea name="Competências" placeholder="Exemplo: informática, contabilidade, comunicação..."></textarea>
+
+<label>Empresa ou vaga a que pretende candidatar-se</label>
+<input type="text" name="Empresa ou vaga">
+
+<label>Informações adicionais</label>
+<textarea name="Informações adicionais" placeholder="Explique outros detalhes importantes para o seu pedido."></textarea>
+
+<label>Forma de entrega *</label>
+<select name="Forma de entrega" required>
+<option value="">Seleccione</option>
+<option>WhatsApp</option>
+<option>E-mail</option>
+<option>WhatsApp e E-mail</option>
+</select>
+
+<div class="note">
+<strong>Informação importante:</strong><br>
+Após recebermos o seu pedido, entraremos em contacto para confirmar o serviço, o preço e as instruções de pagamento. A preparação do documento começa depois da confirmação do pagamento.
+</div>
+
+<button type="submit">ENVIAR PEDIDO</button>
+</form>
+
+<div class="note">
+<strong>Precisa de ajuda?</strong><br>
+WhatsApp: +258 87 505 8349<br>
+E-mail: cadetebusiness.c@gmail.com
+</div>
+</div>
+
+<footer>
+<strong>Cadete Business Center</strong><br>
+Soluções inteligentes para o seu sucesso.<br>
+Moçambique | 2026
+</footer>
+
+</body>
+</html>
