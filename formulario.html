@@ -2,281 +2,307 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedido de Serviços | Cadete Business Center</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      margin: 0;
-      padding: 20px;
-      color: #17345c;
-    }
-    .container {
-      max-width: 700px;
-      margin: auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 15px #00000015;
-    }
-    h1, h2 { color: #123c70; }
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-    input, select, textarea {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin-top: 6px;
-      border: 1px solid #ccd5e0;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-    button {
-      margin-top: 20px;
-      padding: 14px;
-      width: 100%;
-      border: 0;
-      border-radius: 7px;
-      background: #123c70;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .whatsapp {
-      display: block;
-      text-align: center;
-      margin-top: 15px;
-      padding: 13px;
-      background: #168b50;
-      color: white;
-      text-decoration: none;
-      border-radius: 7px;
-    }
-    .nota {
-      color: #555;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .preco-box, .pagamento-box {
-      margin-top: 18px;
-      padding: 18px;
-      background: #edf4fb;
-      border-left: 5px solid #e0b443;
-      border-radius: 7px;
-    }
-    .preco-box strong {
-      font-size: 25px;
-      color: #123c70;
-    }
-    .metodo {
-      background: white;
-      padding: 14px;
-      margin-top: 12px;
-      border-radius: 7px;
-      border: 1px solid #d9e1eb;
-    }
-    .metodo strong {
-      color: #123c70;
-      font-size: 19px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitar CV ou Carta | Cadete Business Center</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f6fa;margin:0;padding:20px;color:#17345c;line-height:1.5}
+.container{max-width:800px;margin:auto;background:white;padding:28px;border-radius:12px;box-shadow:0 3px 15px #00000015}
+header{text-align:center;border-bottom:4px solid #e0b443;padding-bottom:18px}
+h1,h2{color:#123c70}
+h2{font-size:19px;margin-top:30px;border-left:4px solid #e0b443;padding-left:10px}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd5e0;border-radius:6px;font-size:15px}
+textarea{resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.preco-box{margin-top:18px;padding:18px;background:#edf4fb;border-left:5px solid #e0b443;border-radius:7px}
+.preco-box strong{font-size:25px;color:#123c70}
+.nota{color:#555;font-size:13px;margin-top:15px}
+button,.whatsapp{display:block;width:100%;margin-top:22px;padding:14px;border:0;border-radius:7px;background:#123c70;color:white;text-align:center;text-decoration:none;font-size:16px;font-weight:bold;cursor:pointer}
+.whatsapp{background:#168b50}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.container{padding:18px}.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Cadete Business Center</h1>
-    <p>Preencha os dados para solicitar o serviço pretendido.</p>
+<div class="container">
 
-    <form id="pedidoForm">
-      
-      <label>Nome completo *</label>
-      <input type="text" name="name" required>
+<header>
+<h1>CADETE BUSINESS CENTER</h1>
+<p>Pedido de CV e Cartas Profissionais</p>
+<p>Soluções inteligentes para o seu sucesso</p>
+</header>
 
-      <label>Número de telefone / WhatsApp *</label>
-      <input type="tel" name="telefone" required>
+<p style="margin-top:20px">Preencha os seus dados com atenção. As informações serão utilizadas para preparar o documento profissional solicitado.</p>
 
-      <label>E-mail</label>
-      <input type="email" name="email">
+<form id="pedidoForm">
 
-      <label>Localização</label>
-      <input type="text" name="localizacao">
+<h2>1. Dados pessoais</h2>
 
-      <label>Serviço pretendido *</label>
-      <select name="servico" id="servico" required>
-        <option value="">Seleccione um serviço</option>
-        <option value="CV Profissional" data-preco="250">CV Profissional</option>
-        <option value="Carta de Pedido de Emprego" data-preco="150">Carta de Pedido de Emprego</option>
-        <option value="Carta de Apresentação" data-preco="150">Carta de Apresentação</option>
-        <option value="Actualização de CV" data-preco="150">Actualização de CV</option>
-        <option value="CV + Carta" data-preco="350">CV + Carta</option>
-      </select>
+<label>Nome completo *</label>
+<input type="text" name="nome" required>
 
-      <div class="preco-box" aria-live="polite">
-        <p>Preço do serviço seleccionado:</p>
-        <strong id="preco">Seleccione um serviço</strong>
-        <input type="hidden" name="preco" id="precoCampo" value="">
-      </div>
+<div class="grid">
+<div>
+<label>Data de nascimento</label>
+<input type="date" name="nascimento">
+</div>
+<div>
+<label>Nacionalidade</label>
+<input type="text" name="nacionalidade">
+</div>
+</div>
 
-      <h2>Instruções de pagamento</h2>
-      <p class="nota">
-        Depois de escolher o serviço, poderá efectuar o pagamento
-        através de uma das opções abaixo. O pagamento deve ser feito
-        antes do início da preparação do documento.
-      </p>
+<label>Província e cidade *</label>
+<input type="text" name="localidade" required>
 
-      <div class="pagamento-box">
-        <div class="metodo">
-          <strong>M-Pesa</strong>
-          <p>Número: <strong>875 058 349</strong></p>
-          <p>Titular: Fernando Gabriel Antonio</p>
-        </div>
+<div class="grid">
+<div>
+<label>Telefone / WhatsApp *</label>
+<input type="tel" name="telefone" required>
+</div>
+<div>
+<label>E-mail</label>
+<input type="email" name="email">
+</div>
+</div>
 
-        <div class="metodo">
-          <strong>e-Mola</strong>
-          <p>Número: <strong>845 058 349</strong></p>
-          <p>Titular: Fernando Gabriel Antonio</p>
-        </div>
-      </div>
+<h2>2. Objectivo profissional</h2>
 
-      <label>Forma de pagamento escolhida</label>
-      <select name="metodo_pagamento">
-        <option value="">Seleccione uma opção</option>
-        <option value="M-Pesa">M-Pesa</option>
-        <option value="e-Mola">e-Mola</option>
-        <option value="Ainda não paguei">Ainda não paguei</option>
-      </select>
+<label>Área profissional pretendida *</label>
+<input type="text" name="area" required>
 
-      <p class="nota">
-        Após efectuar o pagamento, envie o comprovativo pelo WhatsApp,
-        utilizando o botão abaixo. A preparação do documento só começa
-        depois de confirmarmos o recebimento do valor.
-      </p>
+<label>Cargo ou função pretendida</label>
+<input type="text" name="cargo">
 
-      <a class="whatsapp" id="comprovativo" href="https://wa.me/258875058349" target="_blank" rel="noopener">
-        Enviar comprovativo pelo WhatsApp
-      </a>
+<label>Empresa ou instituição a que pretende candidatar-se</label>
+<input type="text" name="empresa_vaga">
 
-      <label>Nível de escolaridade</label>
-      <input type="text" name="escolaridade">
+<label>Disponibilidade para trabalhar</label>
+<select name="disponibilidade">
+<option value="">Seleccione</option>
+<option>Imediata</option>
+<option>Dentro de 15 dias</option>
+<option>Dentro de 30 dias</option>
+<option>A combinar</option>
+</select>
 
-      <label>Experiência profissional</label>
-      <textarea name="experiencia" rows="4"></textarea>
+<h2>3. Formação académica</h2>
 
-      <label>Competências e habilidades</label>
-      <textarea name="competencias" rows="3"></textarea>
+<label>Nível académico *</label>
+<select name="escolaridade" required>
+<option value="">Seleccione</option>
+<option>Ensino Primário</option>
+<option>10ª classe</option>
+<option>12ª classe</option>
+<option>Técnico Médio</option>
+<option>Licenciatura</option>
+<option>Mestrado</option>
+<option>Doutoramento</option>
+<option>Outro</option>
+</select>
 
-      <label>Empresa ou vaga a que pretende candidatar-se</label>
-      <input type="text" name="empresa_vaga">
+<label>Instituição de ensino</label>
+<input type="text" name="instituicao">
 
-      <label>Informações adicionais</label>
-      <textarea name="mensagem" rows="4"></textarea>
+<label>Curso ou área de formação</label>
+<input type="text" name="curso">
 
-      <label>Como prefere receber o documento?</label>
-      <select name="entrega">
-        <option>WhatsApp</option>
-        <option>E-mail</option>
-        <option>WhatsApp e E-mail</option>
-      </select>
+<label>Ano de conclusão ou período de frequência</label>
+<input type="text" name="ano_formacao">
 
-      <p class="nota" style="margin-top:18px;">
-        O envio deste formulário não confirma o pagamento.
-        O pedido será analisado e o trabalho começará apenas após
-        a confirmação do pagamento.
-      </p>
+<h2>4. Experiência profissional</h2>
 
-      <button type="submit">Enviar Pedido</button>
-    </form>
+<label>Empresa onde trabalhou</label>
+<input type="text" name="empresa1">
 
-    <a class="whatsapp" href="https://wa.me/258875058349" target="_blank" rel="noopener">
-      Contactar pelo WhatsApp
-    </a>
-  </div>
+<label>Cargo ocupado</label>
+<input type="text" name="cargo1">
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<label>Período de trabalho</label>
+<input type="text" name="periodo1" placeholder="Ex.: Janeiro 2022 a Dezembro 2025">
 
+<label>Principais responsabilidades e actividades</label>
+<textarea name="responsabilidades" rows="4"></textarea>
+
+<label>Outras experiências profissionais</label>
+<textarea name="outras_experiencias" rows="4" placeholder="Se não tiver experiência, indique aqui."></textarea>
+
+<h2>5. Competências e conhecimentos</h2>
+
+<label>Competências técnicas e profissionais</label>
+<textarea name="competencias" rows="3"></textarea>
+
+<label>Conhecimentos de informática</label>
+<textarea name="informatica" rows="3"></textarea>
+
+<label>Idiomas e nível de domínio</label>
+<textarea name="idiomas" rows="3" placeholder="Ex.: Português - Excelente; Inglês - Básico"></textarea>
+
+<h2>6. Cursos e certificados</h2>
+
+<label>Formações, cursos e certificados</label>
+<textarea name="cursos" rows="3"></textarea>
+
+<h2>7. Referências profissionais</h2>
+
+<label>Nome, empresa, cargo e contacto de referência (opcional)</label>
+<textarea name="referencias" rows="3"></textarea>
+<p class="nota">Inclua apenas contactos de pessoas que autorizaram a partilha dos seus dados.</p>
+
+<h2>8. Serviço e preço</h2>
+
+<label>Serviço pretendido *</label>
+<select name="servico" id="servico" required>
+<option value="">Seleccione um serviço</option>
+<option value="CV Profissional" data-preco="250">CV Profissional - 250 MT</option>
+<option value="Carta de Pedido de Emprego" data-preco="150">Carta de Pedido de Emprego - 150 MT</option>
+<option value="Carta de Apresentação" data-preco="150">Carta de Apresentação - 150 MT</option>
+<option value="Actualização de CV" data-preco="150">Actualização de CV - 150 MT</option>
+<option value="CV + Carta" data-preco="350">CV + Carta - 350 MT</option>
+</select>
+
+<div class="preco-box" aria-live="polite">
+<p>Preço do serviço seleccionado:</p>
+<strong id="preco">Seleccione um serviço</strong>
+<input type="hidden" name="preco" id="precoCampo">
+</div>
+
+<label>Idioma do documento *</label>
+<select name="idioma" required>
+<option value="">Seleccione</option>
+<option>Português</option>
+<option>Inglês</option>
+<option>Português e Inglês</option>
+</select>
+
+<h2>9. Entrega e informações adicionais</h2>
+
+<label>Como prefere receber o documento?</label>
+<select name="entrega">
+<option>WhatsApp</option>
+<option>E-mail</option>
+<option>WhatsApp e E-mail</option>
+</select>
+
+<label>Informações adicionais</label>
+<textarea name="adicionais" rows="4" placeholder="Escreva outras informações importantes para a preparação do seu documento."></textarea>
+
+<label style="font-weight:normal">
+<input type="checkbox" name="consentimento" value="Autorizado" required style="width:auto">
+Autorizo o Cadete Business Center a utilizar os dados fornecidos para preparar o serviço solicitado.
+</label>
+
+<p class="nota">
+O envio deste formulário não confirma o pagamento. O pedido será analisado e entraremos em contacto para dar seguimento ao atendimento.
+</p>
+
+<button type="submit" id="enviar">ENVIAR PEDIDO</button>
+<div id="resultado" role="status"></div>
+
+</form>
+
+<a class="whatsapp" href="https://wa.me/258875058349" target="_blank" rel="noopener">
+Contactar pelo WhatsApp
+</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-  emailjs.init({
-    publicKey: "UD-CsU6oP9KlTNf1W"
-  });
+emailjs.init({publicKey:"UD-CsU6oP9KlTNf1W"});
 
-  const servico = document.getElementById("servico");
-  const preco = document.getElementById("preco");
-  const precoCampo = document.getElementById("precoCampo");
-  const comprovativo = document.getElementById("comprovativo");
-  const formulario = document.getElementById("pedidoForm");
+const formulario=document.getElementById("pedidoForm");
+const servico=document.getElementById("servico");
+const preco=document.getElementById("preco");
+const precoCampo=document.getElementById("precoCampo");
+const botao=document.getElementById("enviar");
+const resultado=document.getElementById("resultado");
 
-  function actualizarPreco() {
-    const opcao = servico.options[servico.selectedIndex];
-    const valor = opcao.getAttribute("data-preco");
-    const nomeServico = servico.value;
+servico.addEventListener("change",function(){
+const opcao=servico.options[servico.selectedIndex];
+const valor=opcao.getAttribute("data-preco");
 
-    if (valor) {
-      preco.textContent = valor + " MT";
-      precoCampo.value = valor + " MT";
+if(valor){
+preco.textContent=valor+" MT";
+precoCampo.value=valor+" MT";
+}else{
+preco.textContent="Seleccione um serviço";
+precoCampo.value="";
+}
+});
 
-      const mensagem = "Olá, Cadete Business Center. Pretendo enviar o comprovativo de pagamento do serviço: "
-        + nomeServico + ". Valor: " + valor + " MT. Nome do cliente: ";
+formulario.addEventListener("submit",async function(event){
+event.preventDefault();
 
-      comprovativo.href = "https://wa.me/258875058349?text="
-        + encodeURIComponent(mensagem);
-    } else {
-      preco.textContent = "Seleccione um serviço";
-      precoCampo.value = "";
-      comprovativo.href = "https://wa.me/258875058349";
-    }
-  }
+if(!formulario.reportValidity())return;
 
-  servico.addEventListener("change", actualizarPreco);
+const dados=new FormData(formulario);
 
-  formulario.addEventListener("submit", async function(event) {
-    event.preventDefault();
+const campos=[
+["Nome completo","nome"],
+["Data de nascimento","nascimento"],
+["Nacionalidade","nacionalidade"],
+["Localização","localidade"],
+["Telefone/WhatsApp","telefone"],
+["E-mail","email"],
+["Área profissional pretendida","area"],
+["Cargo pretendido","cargo"],
+["Empresa/vaga","empresa_vaga"],
+["Disponibilidade","disponibilidade"],
+["Escolaridade","escolaridade"],
+["Instituição de ensino","instituicao"],
+["Curso","curso"],
+["Ano de formação","ano_formacao"],
+["Empresa anterior","empresa1"],
+["Cargo anterior","cargo1"],
+["Período de trabalho","periodo1"],
+["Responsabilidades","responsabilidades"],
+["Outras experiências","outras_experiencias"],
+["Competências","competencias"],
+["Informática","informatica"],
+["Idiomas","idiomas"],
+["Cursos e certificados","cursos"],
+["Referências autorizadas","referencias"],
+["Serviço solicitado","servico"],
+["Preço","preco"],
+["Idioma do documento","idioma"],
+["Forma de entrega","entrega"],
+["Informações adicionais","adicionais"],
+["Consentimento","consentimento"]
+];
 
-    const dados = new FormData(formulario);
+const mensagem=campos.map(([titulo,chave])=>
+titulo+": "+(dados.get(chave)||"Não informado")
+).join("\n");
 
-    const parametros = {
-      nome: dados.get("name"),
-      email: dados.get("email") || "Não indicado",
-      whatsapp: dados.get("telefone"),
-      servico: dados.get("servico"),
-      data: new Date().toLocaleString("pt-MZ"),
-      mensagem:
-        "Localização: " + (dados.get("localizacao") || "Não indicada") +
-        "\nPreço: " + (dados.get("preco") || "Não indicado") +
-        "\nPagamento: " + (dados.get("metodo_pagamento") || "Não indicado") +
-        "\nEscolaridade: " + (dados.get("escolaridade") || "Não indicada") +
-        "\nExperiência: " + (dados.get("experiencia") || "Não indicada") +
-        "\nCompetências: " + (dados.get("competencias") || "Não indicadas") +
-        "\nEmpresa/Vaga: " + (dados.get("empresa_vaga") || "Não indicada") +
-        "\nInformações adicionais: " + (dados.get("mensagem") || "Nenhuma") +
-        "\nForma de entrega: " + (dados.get("entrega") || "Não indicada")
-    };
+const parametros={
+nome:dados.get("nome"),
+email:dados.get("email")||"cadetebusiness.c@gmail.com",
+whatsapp:dados.get("telefone"),
+servico:dados.get("servico"),
+data:new Date().toLocaleString("pt-MZ"),
+mensagem:mensagem
+};
 
-    const botao = formulario.querySelector('button[type="submit"]');
-    botao.disabled = true;
-    botao.textContent = "A enviar pedido...";
+botao.disabled=true;
+botao.textContent="A ENVIAR PEDIDO...";
+resultado.textContent="A enviar. Aguarde, por favor.";
 
-    try {
-      await emailjs.send(
-        "service_gqrwdos",
-        "template_umslsxa",
-        parametros
-      );
+try{
+await emailjs.send("service_gqrwdos","template_umslsxa",parametros);
 
-      window.location.href =
-        "https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
+window.location.href="https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
 
-    } catch (erro) {
-      console.error("Erro EmailJS:", erro);
-      alert("Não foi possível enviar o pedido. Tente novamente ou contacte-nos pelo WhatsApp.");
-
-      botao.disabled = false;
-      botao.textContent = "Enviar Pedido";
-    }
-  });
+}catch(erro){
+console.error("Erro EmailJS:",erro);
+resultado.textContent="Não foi possível enviar. Tente novamente ou contacte-nos pelo WhatsApp.";
+resultado.style.color="red";
+botao.disabled=false;
+botao.textContent="ENVIAR PEDIDO";
+}
+});
 </script>
 </body>
 </html>
