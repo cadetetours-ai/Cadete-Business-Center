@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Profissional | Cadete Business Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f1f5fa;font-family:Arial,sans-serif;color:#26364a}
+.container{max-width:850px;margin:20px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 4px 18px #0001}
+header{text-align:center;border-bottom:4px solid #d6a52d;padding-bottom:18px;margin-bottom:25px}
+header h1{color:#12345a;margin:0;font-size:27px}
+header p{color:#64748b;margin-bottom:0}
+h2{font-size:18px;color:#12345a;border-left:4px solid #d6a52d;padding-left:10px;margin-top:30px}
+label{display:block;font-weight:bold;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e0;border-radius:6px;font-size:15px;background:#fff}
+textarea{min-height:95px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+button{width:100%;padding:15px;background:#12345a;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:25px}
+button:hover{background:#1d4c7e}
+.note{font-size:13px;color:#64748b;line-height:1.5}
+#resultado{margin-top:15px;text-align:center;font-weight:bold}
+@media(max-width:600px){.container{padding:18px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>CADETE BUSINESS CENTER</h1>
+<p>Ficha de Recolha de Informações Profissionais</p>
+<p>Soluções inteligentes para o seu sucesso</p>
+</header>
+
+<p>Preencha os campos abaixo com informações verdadeiras e actualizadas. Estes dados serão utilizados na preparação do seu CV e/ou carta profissional.</p>
+
+<form id="fichaForm">
+
+<h2>1. Dados pessoais</h2>
+<label>Nome completo *</label>
+<input name="nome" required>
+
+<div class="grid">
+<div>
+<label>Data de nascimento</label>
+<input type="date" name="nascimento">
+</div>
+<div>
+<label>Nacionalidade</label>
+<input name="nacionalidade">
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label>Província e cidade *</label>
+<input name="localidade" required>
+</div>
+<div>
+<label>Telefone / WhatsApp *</label>
+<input name="whatsapp" required>
+</div>
+</div>
+
+<label>Email</label>
+<input type="email" name="email">
+
+<h2>2. Objectivo profissional</h2>
+<label>Área profissional pretendida *</label>
+<input name="area" required>
+
+<label>Cargo ou função pretendida</label>
+<input name="cargo">
+
+<label>Nome da empresa ou instituição (se aplicável)</label>
+<input name="empresa">
+
+<label>Disponibilidade para trabalhar</label>
+<select name="disponibilidade">
+<option value="">Seleccione</option>
+<option>Imediata</option>
+<option>Dentro de 15 dias</option>
+<option>Dentro de 30 dias</option>
+<option>A combinar</option>
+</select>
+
+<h2>3. Formação académica</h2>
+<label>Nível académico mais elevado *</label>
+<select name="nivel" required>
+<option value="">Seleccione</option>
+<option>Ensino Primário</option>
+<option>Ensino Secundário - 10ª classe</option>
+<option>Ensino Secundário - 12ª classe</option>
+<option>Técnico Médio</option>
+<option>Licenciatura</option>
+<option>Mestrado</option>
+<option>Doutoramento</option>
+<option>Outro</option>
+</select>
+
+<label>Instituição de ensino</label>
+<input name="instituicao">
+
+<label>Curso ou área de formação</label>
+<input name="curso">
+
+<label>Ano de conclusão ou período de frequência</label>
+<input name="ano_formacao">
+
+<h2>4. Experiência profissional</h2>
+<p class="note">Descreva cada experiência profissional, começando pela mais recente. Se não tiver experiência, escreva "Sem experiência profissional".</p>
+<label>Empresa onde trabalhou</label>
+<input name="empresa1">
+
+<label>Cargo ocupado</label>
+<input name="cargo1">
+
+<label>Período de trabalho</label>
+<input name="periodo1" placeholder="Ex.: Janeiro 2022 a Dezembro 2025">
+
+<label>Principais responsabilidades e actividades</label>
+<textarea name="responsabilidades"></textarea>
+
+<label>Outras experiências profissionais</label>
+<textarea name="outras_experiencias"></textarea>
+
+<h2>5. Competências</h2>
+<label>Competências técnicas e profissionais</label>
+<textarea name="competencias" placeholder="Ex.: Contabilidade, atendimento ao cliente, logística..."></textarea>
+
+<label>Conhecimentos de informática</label>
+<textarea name="informatica" placeholder="Ex.: Word, Excel, Internet, Sage..."></textarea>
+
+<label>Idiomas e nível de domínio</label>
+<textarea name="idiomas" placeholder="Ex.: Português - Excelente; Inglês - Básico"></textarea>
+
+<h2>6. Cursos e certificados</h2>
+<label>Cursos, formações e certificados</label>
+<textarea name="cursos" placeholder="Indique o curso, instituição e ano, se aplicável."></textarea>
+
+<h2>7. Referências profissionais</h2>
+<label>Nome e contacto de uma referência (opcional)</label>
+<textarea name="referencias" placeholder="Inclua apenas contactos de pessoas que autorizaram a partilha."></textarea>
+
+<h2>8. Serviço solicitado</h2>
+<label>Que documento pretende preparar? *</label>
+<select name="servico" required>
+<option value="">Seleccione</option>
+<option>CV Profissional</option>
+<option>Carta de Pedido de Emprego</option>
+<option>Carta de Apresentação</option>
+<option>CV + Carta</option>
+<option>Actualização de CV</option>
+</select>
+
+<label>Idioma do documento *</label>
+<select name="idioma" required>
+<option value="">Seleccione</option>
+<option>Português</option>
+<option>Inglês</option>
+<option>Português e Inglês</option>
+</select>
+
+<label>Informações adicionais</label>
+<textarea name="adicionais"></textarea>
+
+<label>
+<input type="checkbox" name="consentimento" value="Sim" required style="width:auto">
+Autorizo o Cadete Business Center a utilizar estas informações para preparar os documentos solicitados.
+</label>
+
+<p class="note">Os seus dados serão utilizados para o atendimento deste pedido. Não envie palavras-passe, dados bancários ou documentos desnecessários.</p>
+
+<button type="submit" id="enviar">ENVIAR FICHA PROFISSIONAL</button>
+<div id="resultado"></div>
+</form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init({publicKey:"UD-CsU6oP9KlTNf1W"});
+
+document.getElementById("fichaForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+const botao=document.getElementById("enviar");
+const resultado=document.getElementById("resultado");
+botao.disabled=true;
+botao.textContent="A ENVIAR...";
+resultado.textContent="A enviar a sua ficha. Aguarde, por favor.";
+
+const dados=new FormData(this);
+const campos=[
+["Nome completo","nome"],
+["Nascimento","nascimento"],
+["Nacionalidade","nacionalidade"],
+["Localidade","localidade"],
+["WhatsApp","whatsapp"],
+["Email","email"],
+["Área profissional","area"],
+["Cargo pretendido","cargo"],
+["Empresa pretendida","empresa"],
+["Disponibilidade","disponibilidade"],
+["Nível académico","nivel"],
+["Instituição","instituicao"],
+["Curso","curso"],
+["Ano de formação","ano_formacao"],
+["Empresa anterior","empresa1"],
+["Cargo anterior","cargo1"],
+["Período","periodo1"],
+["Responsabilidades","responsabilidades"],
+["Outras experiências","outras_experiencias"],
+["Competências","competencias"],
+["Informática","informatica"],
+["Idiomas","idiomas"],
+["Cursos e certificados","cursos"],
+["Referências autorizadas","referencias"],
+["Serviço solicitado","servico"],
+["Idioma do documento","idioma"],
+["Informações adicionais","adicionais"],
+["Consentimento","consentimento"]
+];
+
+const mensagem=campos.map(([titulo,chave])=>
+titulo+": "+(dados.get(chave)||"Não informado")
+).join("\n");
+
+const parametros={
+nome:dados.get("nome"),
+email:dados.get("email")||"cadetebusiness.c@gmail.com",
+whatsapp:dados.get("whatsapp"),
+servico:"Ficha profissional - "+dados.get("servico"),
+data:new Date().toLocaleString("pt-MZ"),
+mensagem:mensagem
+};
+
+try{
+await emailjs.send("service_gqrwdos","template_umslsxa",parametros);
+resultado.textContent="Ficha enviada com sucesso! Obrigado por escolher o Cadete Business Center.";
+resultado.style.color="green";
+this.reset();
+}catch(error){
+console.error(error);
+resultado.textContent="Não foi possível enviar. Verifique a ligação à Internet e tente novamente.";
+resultado.style.color="red";
+}finally{
+botao.disabled=false;
+botao.textContent="ENVIAR FICHA PROFISSIONAL";
+}
+});
+</script>
+</body>
+</html>
