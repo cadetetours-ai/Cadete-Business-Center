@@ -21,7 +21,7 @@
       border-radius: 12px;
       box-shadow: 0 3px 15px #00000015;
     }
-    h1 { color: #123c70; }
+    h1, h2 { color: #123c70; }
     label {
       display: block;
       margin-top: 15px;
@@ -57,8 +57,12 @@
       text-decoration: none;
       border-radius: 7px;
     }
-    .nota { color: #555; font-size: 14px; }
-    .preco-box {
+    .nota {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .preco-box, .pagamento-box {
       margin-top: 18px;
       padding: 18px;
       background: #edf4fb;
@@ -68,6 +72,17 @@
     .preco-box strong {
       font-size: 25px;
       color: #123c70;
+    }
+    .metodo {
+      background: white;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 7px;
+      border: 1px solid #d9e1eb;
+    }
+    .metodo strong {
+      color: #123c70;
+      font-size: 19px;
     }
   </style>
 </head>
@@ -110,6 +125,45 @@
         <input type="hidden" name="preco" id="precoCampo" value="">
       </div>
 
+      <h2>Instruções de pagamento</h2>
+      <p class="nota">
+        Depois de escolher o serviço, poderá efectuar o pagamento
+        através de uma das opções abaixo. O pagamento deve ser feito
+        antes do início da preparação do documento.
+      </p>
+
+      <div class="pagamento-box">
+        <div class="metodo">
+          <strong>M-Pesa</strong>
+          <p>Número: <strong>875 058 349</strong></p>
+          <p>Titular: Fernando Gabriel Antonio</p>
+        </div>
+
+        <div class="metodo">
+          <strong>e-Mola</strong>
+          <p>Número: <strong>845 058 349</strong></p>
+          <p>Titular: Fernando Gabriel Antonio</p>
+        </div>
+      </div>
+
+      <label>Forma de pagamento escolhida</label>
+      <select name="metodo_pagamento">
+        <option value="">Seleccione uma opção</option>
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="e-Mola">e-Mola</option>
+        <option value="Ainda não paguei">Ainda não paguei</option>
+      </select>
+
+      <p class="nota">
+        Após efectuar o pagamento, envie o comprovativo pelo WhatsApp,
+        utilizando o botão abaixo. A preparação do documento só começa
+        depois de confirmarmos o recebimento do valor.
+      </p>
+
+      <a class="whatsapp" id="comprovativo" href="https://wa.me/258875058349" target="_blank" rel="noopener">
+        Enviar comprovativo pelo WhatsApp
+      </a>
+
       <label>Nível de escolaridade</label>
       <input type="text" name="escolaridade">
 
@@ -133,15 +187,15 @@
       </select>
 
       <p class="nota" style="margin-top:18px;">
-        O preço apresentado corresponde ao serviço seleccionado.
-        O pagamento é efectuado antes do início do trabalho.
-        Após a confirmação do pagamento, iniciaremos a preparação do documento.
+        O envio deste formulário não confirma o pagamento.
+        O pedido será analisado e o trabalho começará apenas após
+        a confirmação do pagamento.
       </p>
 
       <button type="submit">Enviar Pedido</button>
     </form>
 
-    <a class="whatsapp" href="https://wa.me/258875058349" target="_blank">
+    <a class="whatsapp" href="https://wa.me/258875058349" target="_blank" rel="noopener">
       Contactar pelo WhatsApp
     </a>
   </div>
@@ -150,19 +204,28 @@
     const servico = document.getElementById("servico");
     const preco = document.getElementById("preco");
     const precoCampo = document.getElementById("precoCampo");
+    const comprovativo = document.getElementById("comprovativo");
 
-    servico.addEventListener("change", function () {
+    function actualizarPreco() {
       const opcao = servico.options[servico.selectedIndex];
       const valor = opcao.getAttribute("data-preco");
+      const nomeServico = servico.value;
 
       if (valor) {
         preco.textContent = valor + " MT";
         precoCampo.value = valor + " MT";
+
+        const mensagem = "Olá, Cadete Business Center. Pretendo enviar o comprovativo de pagamento do serviço: "
+          + nomeServico + ". Valor: " + valor + " MT. Nome do cliente: ";
+        comprovativo.href = "https://wa.me/258875058349?text=" + encodeURIComponent(mensagem);
       } else {
         preco.textContent = "Seleccione um serviço";
         precoCampo.value = "";
+        comprovativo.href = "https://wa.me/258875058349";
       }
-    });
+    }
+
+    servico.addEventListener("change", actualizarPreco);
   </script>
 </body>
 </html>
