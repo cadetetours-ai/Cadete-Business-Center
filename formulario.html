@@ -355,14 +355,14 @@ formulario.addEventListener("submit", async function(event) {
     }
 
     // Segundo: enviar a notificação por e-mail
-    resultado.textContent = "Pedido registado! A enviar a notificação por e-mail...";
+resultado.textContent = "Pedido registado! A enviar a notificação por e-mail...";
 
-    try {
-        await emailjs.send(
-     "service_gqrwdos"
-     "template_nmu1h4j",
-      parametros
-     );
+try {
+    await emailjs.send(
+        "service_gqrwdos",
+        "template_uslxnik",
+        parametros
+    );
 
     } catch (erro) {
         console.error("Erro EmailJS:", erro);
