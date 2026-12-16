@@ -365,7 +365,8 @@ try {
     );
 
     } catch (erro) {
-        console.error("Erro EmailJS:", erro);
+       console.error("Erro EmailJS status:", erro.status);
+       console.error("Erro EmailJS resposta:", erro.text);
         resultado.textContent =
             "O seu pedido foi registado com sucesso, mas a notificação por e-mail não foi enviada. Não submeta novamente. Entraremos em contacto.";
         resultado.style.color = "#a65c00";
