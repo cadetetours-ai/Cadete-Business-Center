@@ -209,100 +209,167 @@ Contactar pelo WhatsApp
 
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <script>
 emailjs.init({publicKey:"UD-CsU6oP9KlTNf1W"});
 
-const formulario=document.getElementById("pedidoForm");
-const servico=document.getElementById("servico");
-const preco=document.getElementById("preco");
-const precoCampo=document.getElementById("precoCampo");
-const botao=document.getElementById("enviar");
-const resultado=document.getElementById("resultado");
+const SUPABASE_URL = "https://diwmnojtsfpwhdwyukua.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zRshcSwnP8FtHnSMdqKSgw_4DdVsQO2";
 
-servico.addEventListener("change",function(){
-const opcao=servico.options[servico.selectedIndex];
-const valor=opcao.getAttribute("data-preco");
+const formulario = document.getElementById("pedidoForm");
+const servico = document.getElementById("servico");
+const preco = document.getElementById("preco");
+const precoCampo = document.getElementById("precoCampo");
+const botao = document.getElementById("enviar");
+const resultado = document.getElementById("resultado");
 
-if(valor){
-preco.textContent=valor+" MT";
-precoCampo.value=valor+" MT";
-}else{
-preco.textContent="Seleccione um serviço";
-precoCampo.value="";
-}
+servico.addEventListener("change", function() {
+    const opcao = servico.options[servico.selectedIndex];
+    const valor = opcao.getAttribute("data-preco");
+
+    if (valor) {
+        preco.textContent = valor + " MT";
+        precoCampo.value = valor + " MT";
+    } else {
+        preco.textContent = "Seleccione um serviço";
+        precoCampo.value = "";
+    }
 });
 
-formulario.addEventListener("submit",async function(event){
-event.preventDefault();
+formulario.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-if(!formulario.reportValidity())return;
+    if (!formulario.reportValidity()) return;
 
-const dados=new FormData(formulario);
+    const dados = new FormData(formulario);
 
-const campos=[
-["Nome completo","nome"],
-["Data de nascimento","nascimento"],
-["Nacionalidade","nacionalidade"],
-["Localização","localidade"],
-["Telefone/WhatsApp","telefone"],
-["E-mail","email"],
-["Área profissional pretendida","area"],
-["Cargo pretendido","cargo"],
-["Empresa/vaga","empresa_vaga"],
-["Disponibilidade","disponibilidade"],
-["Escolaridade","escolaridade"],
-["Instituição de ensino","instituicao"],
-["Curso","curso"],
-["Ano de formação","ano_formacao"],
-["Empresa anterior","empresa1"],
-["Cargo anterior","cargo1"],
-["Período de trabalho","periodo1"],
-["Responsabilidades","responsabilidades"],
-["Outras experiências","outras_experiencias"],
-["Competências","competencias"],
-["Informática","informatica"],
-["Idiomas","idiomas"],
-["Cursos e certificados","cursos"],
-["Referências autorizadas","referencias"],
-["Serviço solicitado","servico"],
-["Preço","preco"],
-["Idioma do documento","idioma"],
-["Forma de entrega","entrega"],
-["Informações adicionais","adicionais"],
-["Consentimento","consentimento"]
-];
+    const nome = dados.get("nome");
+    const telefone = dados.get("telefone");
+    const email = dados.get("email") || null;
+    const servicoSelecionado = dados.get("servico");
+    const adicionais = dados.get("adicionais") || "";
 
-const mensagem=campos.map(([titulo,chave])=>
-titulo+": "+(dados.get(chave)||"Não informado")
-).join("\n");
+    if (adicionais.length > 2000) {
+        resultado.textContent = "As informações adicionais não podem ultrapassar 2000 caracteres.";
+        resultado.style.color = "red";
+        return;
+    }
 
-const parametros={
-nome:dados.get("nome"),
-email:dados.get("email")||"sofalink.beira@gmail.com",
-whatsapp:dados.get("telefone"),
-servico:dados.get("servico"),
-data:new Date().toLocaleString("pt-MZ"),
-mensagem:mensagem
-};
+    const dadosCandidato = Object.fromEntries(dados.entries());
 
-botao.disabled=true;
-botao.textContent="A ENVIAR PEDIDO...";
-resultado.textContent="A enviar. Aguarde, por favor.";
+    const campos = [
+        ["Nome completo","nome"],
+        ["Data de nascimento","nascimento"],
+        ["Nacionalidade","nacionalidade"],
+        ["Localização","localidade"],
+        ["Telefone/WhatsApp","telefone"],
+        ["E-mail","email"],
+        ["Área profissional pretendida","area"],
+        ["Cargo pretendido","cargo"],
+        ["Empresa/vaga","empresa_vaga"],
+        ["Disponibilidade","disponibilidade"],
+        ["Escolaridade","escolaridade"],
+        ["Instituição de ensino","instituicao"],
+        ["Curso","curso"],
+        ["Ano de formação","ano_formacao"],
+        ["Empresa anterior","empresa1"],
+        ["Cargo anterior","cargo1"],
+        ["Período de trabalho","periodo1"],
+        ["Responsabilidades","responsabilidades"],
+        ["Outras experiências","outras_experiencias"],
+        ["Competências","competencias"],
+        ["Informática","informatica"],
+        ["Idiomas","idiomas"],
+        ["Cursos e certificados","cursos"],
+        ["Referências autorizadas","referencias"],
+        ["Serviço solicitado","servico"],
+        ["Preço","preco"],
+        ["Idioma do documento","idioma"],
+        ["Forma de entrega","entrega"],
+        ["Informações adicionais","adicionais"],
+        ["Consentimento","consentimento"]
+    ];
 
-try{
-await emailjs.send("service_gqrwdos","template_umslsxa",parametros);
+    const mensagem = campos.map(([titulo, chave]) =>
+        titulo + ": " + (dados.get(chave) || "Não informado")
+    ).join("\n");
 
-window.location.href="https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
+    const parametros = {
+        nome: nome,
+        email: email || "sofalink.beira@gmail.com",
+        whatsapp: telefone,
+        servico: servicoSelecionado,
+        data: new Date().toLocaleString("pt-MZ"),
+        mensagem: mensagem
+    };
 
-}catch(erro){
-console.error("Erro EmailJS:",erro);
-resultado.textContent="Não foi possível enviar. Tente novamente ou contacte-nos pelo WhatsApp.";
-resultado.style.color="red";
-botao.disabled=false;
-botao.textContent="ENVIAR PEDIDO";
-}
+    botao.disabled = true;
+    botao.textContent = "A ENVIAR PEDIDO...";
+    resultado.textContent = "A registar o seu pedido. Aguarde, por favor.";
+    resultado.style.color = "#123c70";
+
+    // Primeiro: guardar o pedido na Supabase
+    try {
+        const resposta = await fetch(
+            SUPABASE_URL + "/rest/v1/rpc/enviar_solicitacao_cv",
+            {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + SUPABASE_KEY,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    p_nome_completo: nome,
+                    p_telefone: telefone,
+                    p_tipo_servico: servicoSelecionado,
+                    p_email: email,
+                    p_dados_candidato: dadosCandidato,
+                    p_observacoes: adicionais
+                })
+            }
+        );
+
+        if (!resposta.ok) {
+            const erro = await resposta.text();
+            throw new Error(erro);
+        }
+
+    } catch (erro) {
+        console.error("Erro Supabase:", erro);
+        resultado.textContent = "Não foi possível registar o pedido. Verifique a ligação e tente novamente.";
+        resultado.style.color = "red";
+        botao.disabled = false;
+        botao.textContent = "ENVIAR PEDIDO";
+        return;
+    }
+
+    // Segundo: enviar a notificação por e-mail
+    resultado.textContent = "Pedido registado! A enviar a notificação por e-mail...";
+
+    try {
+        await emailjs.send(
+            "service_gqrwdos",
+            "template_umslsxa",
+            parametros
+        );
+
+    } catch (erro) {
+        console.error("Erro EmailJS:", erro);
+        resultado.textContent =
+            "O seu pedido foi registado com sucesso, mas a notificação por e-mail não foi enviada. Não submeta novamente. Entraremos em contacto.";
+        resultado.style.color = "#a65c00";
+        botao.textContent = "PEDIDO REGISTADO";
+        return;
+    }
+
+    // Terceiro: encaminhar para a página de confirmação
+    window.location.href =
+        "https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
 });
 </script>
+
 </body>
 </html>
