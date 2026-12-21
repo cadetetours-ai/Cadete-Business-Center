@@ -58,7 +58,7 @@
     <a href="ficha-recolha-profissional.html" class="btn">Preencher Ficha Profissional</a>
   </div>
   <nav>
-    <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#precos">Preços</a><a href="#contacto">Contactos</a>
+    <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#precos">Preços</a><a href="#imoveis">Imóveis</a><a href="#contacto">Contactos</a>
   </nav>
 </header>
 <main>
@@ -70,7 +70,7 @@
   </div>
   <section id="servicos">
     <h2>Os nossos serviços</h2>
-    <p>Soluções práticas para valorizar o seu perfil profissional.</p>
+    <p>Soluções para o seu percurso profissional e para o seu imóvel.</p>
     <div class="services">
       <div class="service"><h3>CV Profissional</h3><p>Criação e organização de currículos profissionais.</p></div>
       <div class="service"><h3>Cartas de Pedido de Emprego</h3><p>Cartas formais adaptadas às oportunidades de emprego.</p></div>
@@ -89,6 +89,28 @@
     </div>
     <p style="margin-top:25px; color:#555;">O pagamento é efectuado antes do início do trabalho. Após a confirmação do pagamento, iniciaremos a preparação do documento.</p>
   </section>
+  <section id="imoveis">
+    <h2>Serviços para imóveis</h2>
+    <p>Solicite apoio na Beira para manutenção, preparação e arrendamento de imóveis.</p>
+    <div class="services">
+      <div class="service"><h3>Limpeza Geral</h3><p>Limpeza de casas e apartamentos.</p></div>
+      <div class="service"><h3>Pintura</h3><p>Pintura e renovação de interiores.</p></div>
+      <div class="service"><h3>Carpintaria</h3><p>Pequenos trabalhos e reparações em madeira.</p></div>
+      <div class="service"><h3>Canalização</h3><p>Apoio com torneiras, fugas, tubagens, sanitas e lavatórios.</p></div>
+      <div class="service"><h3>Reparação de Equipamentos</h3><p>Coordenação de assistência para ar condicionado, geleiras e máquinas de lavar.</p></div>
+      <div class="service"><h3>Preparação de Imóveis</h3><p>Limpeza, pintura e pequenas reparações antes de receber novos inquilinos.</p></div>
+      <div class="service"><h3>Apoio no Arrendamento</h3><p>Divulgação do imóvel e encaminhamento de potenciais interessados.</p></div>
+    </div>
+    <div class="cta" style="margin:30px auto 0; padding:25px; border-radius:10px; max-width:760px;">
+      <h2>Solicitar orçamento para imóvel</h2>
+      <p>Indique o serviço e fale connosco pelo WhatsApp.</p>
+      <label for="imovel-servico">Serviço pretendido</label>
+      <select id="imovel-servico" style="display:block;max-width:460px;width:100%;margin:12px auto;padding:12px;border:1px solid #ccd5df;border-radius:6px;">
+        <option>Limpeza Geral</option><option>Pintura</option><option>Carpintaria</option><option>Canalização</option><option>Reparação de Equipamentos</option><option>Preparação de Imóveis</option><option>Apoio no Arrendamento</option>
+      </select>
+      <a class="btn btn-whatsapp" id="imovel-whatsapp" href="https://wa.me/258875058349" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a>
+    </div>
+  </section>
   <section class="cta" id="contacto">
     <h2>Precisa de um CV ou carta de candidatura?</h2><p>Faça o seu pedido online ou fale directamente connosco.</p>
     <a class="btn" href="ficha-recolha-profissional.html">Preencher Ficha Profissional</a>
@@ -97,5 +119,8 @@
   </section>
 </main>
 <footer><p><span>Cadete Business Center</span></p><p>Soluções inteligentes para o seu sucesso.</p><p>Moçambique | © 2026</p></footer>
+<script>document.getElementById("imovel-servico").addEventListener("change",function(){var a=document.getElementById("imovel-whatsapp");a.href="https://wa.me/258875058349?text="+encodeURIComponent("Olá, Cadete Business Center! Gostaria de solicitar um orçamento para: "+this.value+". Podem contactar-me para combinar os detalhes?");});</script>
 </body>
 </html>
+
+
