@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cadete Business Center - Criação de CVs profissionais e cartas de candidatura em Moçambique.">
-  <title>Cadete Business Center | Soluções para o seu sucesso</title>
+  <meta name="description" content="Cadete Business Center - Criação de CVs profissionais, cartas de candidatura e prestação de serviços em Moçambique.">
+  <title>Cadete Business Center | Prestação de Serviços</title>
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,9 +41,19 @@
       font-size: 20px;
       font-weight: bold;
       white-space: nowrap;
+      line-height: 1.25;
     }
 
     .logo span { color: #e0b443; }
+
+    .logo small {
+      display: block;
+      color: #e0b443;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      font-weight: bold;
+    }
 
     .header-actions {
       display: flex;
@@ -99,9 +109,13 @@
 
     /* BANNER INSTITUCIONAL */
     .banner {
-      width: 100%;
+      width: calc(100% - 48px);
+      max-width: 1400px;
+      margin: 30px auto 38px;
       overflow: hidden;
       background: #102c50;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.16);
     }
 
     .banner img {
@@ -204,6 +218,32 @@
       .hero h1 { font-size: 29px; }
     }
 
+    @media(max-width: 600px) {
+      .banner {
+        width: calc(100% - 24px);
+        margin: 18px auto 25px;
+        border-radius: 8px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .logo small {
+        font-size: 9px;
+      }
+
+      .hero {
+        padding: 55px 18px;
+      }
+
+      .hero h1 { font-size: 26px; }
+
+      section {
+        padding: 42px 5%;
+      }
+    }
+
     @media(max-width: 400px) {
       .header-actions {
         flex-direction: column;
@@ -223,7 +263,10 @@
 <body>
 
 <header>
-  <div class="logo">CADETE <span>BUSINESS CENTER</span></div>
+  <div class="logo">
+    CADETE <span>BUSINESS CENTER</span>
+    <small>PRESTAÇÃO DE SERVIÇOS</small>
+  </div>
 
   <div class="header-actions">
     <a href="formulario.html" class="btn">Solicitar CV ou Carta</a>
@@ -458,3 +501,4 @@ document.getElementById("imovel-servico").addEventListener("change", function() 
 
 </body>
 </html>
+```
