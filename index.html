@@ -1,1611 +1,336 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Cadete Business Center - CVs profissionais, aulas de Inglês, traduções, serviços administrativos, apoio à gestão, limpeza e manutenção de imóveis em Moçambique.">
-
-  <meta name="theme-color" content="#10243D">
-
-  <title>Cadete Business Center | Soluções e Prestação de Serviços</title>
-
-  <style>
-    :root {
-      --navy: #10243D;
-      --navy-light: #1D3B5C;
-      --gold: #C5A15B;
-      --gold-dark: #A98540;
-      --white: #FFFFFF;
-      --background: #F5F7FA;
-      --text: #26364A;
-      --muted: #64748B;
-      --green: #168B50;
-      --border: #E5EAF0;
-      --shadow: 0 8px 28px rgba(16,36,61,.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    button, select {
-      font: inherit;
-    }
-
-    /* CABEÇALHO */
-
-    header {
-      background: var(--navy);
-      color: white;
-      min-height: 78px;
-      padding: 12px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 18px rgba(0,0,0,.15);
-    }
-
-    .logo {
-      color: white;
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: .3px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--gold);
-    }
-
-    .logo small {
-      display: block;
-      color: #D9C08E;
-      font-size: 9px;
-      letter-spacing: 3px;
-      margin-top: 5px;
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 23px;
-    }
-
-    nav a {
-      color: #F4F6F8;
-      font-size: 13px;
-      font-weight: 600;
-      transition: .25s;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    /* BOTÕES */
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 12px 21px;
-      border-radius: 5px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid var(--gold);
-      transition: .25s;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn:hover {
-      background: var(--gold-dark);
-      border-color: var(--gold-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: white;
-      border-color: rgba(255,255,255,.65);
-    }
-
-    .btn-outline:hover {
-      background: white;
-      color: var(--navy);
-      border-color: white;
-    }
-
-    .btn-whatsapp {
-      background: var(--green);
-      border-color: var(--green);
-      color: white;
-    }
-
-    .btn-whatsapp:hover {
-      background: #11713F;
-      border-color: #11713F;
-    }
-
-    .header-button {
-      white-space: nowrap;
-      padding: 10px 16px;
-      font-size: 12px;
-    }
-
-    /* BANNER INSTITUCIONAL */
-
-    .banner {
-      width: calc(100% - 48px);
-      max-width: 1440px;
-      margin: 22px auto;
-      overflow: hidden;
-      background: var(--navy);
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-    }
-
-    .banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* HERO */
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(115deg, #10243D 0%, #1D3B5C 65%, #294D70 100%);
-      color: white;
-      padding: 85px 7%;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border: 1px solid rgba(197,161,91,.25);
-      border-radius: 50%;
-      right: -100px;
-      top: -130px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      border: 1px solid rgba(197,161,91,.2);
-      border-radius: 50%;
-      right: 70px;
-      bottom: -160px;
-    }
-
-    .hero-content {
-      max-width: 900px;
-      margin: auto;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-label {
-      display: inline-block;
-      color: var(--gold);
-      border: 1px solid rgba(197,161,91,.55);
-      border-radius: 30px;
-      padding: 6px 15px;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 4vw, 46px);
-      line-height: 1.2;
-      margin-bottom: 20px;
-      max-width: 850px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      max-width: 690px;
-      margin: 0 auto 30px;
-      color: #E3EAF1;
-      font-size: 16px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 13px;
-      flex-wrap: wrap;
-    }
-
-    /* FAIXA DE DESTAQUES */
-
-    .highlights {
-      background: white;
-      padding: 23px 6%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      box-shadow: 0 5px 20px rgba(16,36,61,.04);
-    }
-
-    .highlight {
-      text-align: center;
-      padding: 8px;
-      border-right: 1px solid var(--border);
-    }
-
-    .highlight:last-child {
-      border-right: none;
-    }
-
-    .highlight strong {
-      display: block;
-      color: var(--navy);
-      font-size: 15px;
-    }
-
-    .highlight span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* SECÇÕES */
-
-    section {
-      padding: 75px 7%;
-      scroll-margin-top: 85px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .section-kicker {
-      display: block;
-      color: var(--gold-dark);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .section-title h2 {
-      color: var(--navy);
-      font-size: clamp(25px, 3vw, 32px);
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      max-width: 720px;
-      margin: auto;
-      font-size: 15px;
-    }
-
-    .gold-line {
-      width: 58px;
-      height: 3px;
-      background: var(--gold);
-      margin: 15px auto;
-      border-radius: 5px;
-    }
-
-    .soft-section {
-      background: #EAF0F6;
-    }
-
-    /* CARTÕES DAS ÁREAS */
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 21px;
-    }
-
-    .category-card {
-      position: relative;
-      background: white;
-      border-radius: 9px;
-      padding: 30px 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      transition: .3s;
-      display: flex;
-      flex-direction: column;
-      min-height: 265px;
-    }
-
-    .category-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 13px 30px rgba(16,36,61,.12);
-    }
-
-    .category-icon {
-      width: 62px;
-      height: 62px;
-      background: #F0F3F7;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 29px;
-      margin-bottom: 20px;
-    }
-
-    .category-card h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-
-    .category-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .category-card a {
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .category-card a:hover {
-      color: var(--gold-dark);
-    }
-
-    /* CARTÕES DE SERVIÇOS */
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 19px;
-      margin-top: 25px;
-    }
-
-    .service-card {
-      background: white;
-      padding: 25px 23px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 15px rgba(16,36,61,.045);
-      transition: .25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      border-color: #D7C08E;
-    }
-
-    .service-card h3 {
-      color: var(--navy);
-      font-size: 16px;
-      line-height: 1.4;
-      margin-bottom: 9px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .service-card .price {
-      color: var(--gold-dark);
-      font-weight: 800;
-      font-size: 24px;
-      margin: 14px 0;
-    }
-
-    .service-card .btn {
-      margin-top: 14px;
-    }
-
-    .notice {
-      margin-top: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* BOTÕES CENTRADOS */
-
-    .section-action {
-      text-align: center;
-      margin-top: 32px;
-    }
-
-    /* IMÓVEIS */
-
-    .property-box {
-      background: white;
-      border-radius: 10px;
-      padding: 34px 25px;
-      max-width: 780px;
-      margin: 40px auto 0;
-      text-align: center;
-      box-shadow: var(--shadow);
-      border-top: 3px solid var(--gold);
-    }
-
-    .property-box h3 {
-      color: var(--navy);
-      font-size: 21px;
-      margin-bottom: 8px;
-    }
-
-    .property-box p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .property-box select {
-      display: block;
-      max-width: 460px;
-      width: 100%;
-      margin: 20px auto;
-      padding: 13px;
-      border: 1px solid #CCD5DF;
-      border-radius: 5px;
-      font-size: 14px;
-      background: white;
-      color: var(--text);
-    }
-
-    /* COMO FUNCIONA */
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .step {
-      background: white;
-      padding: 27px 18px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 15px rgba(16,36,61,.04);
-    }
-
-    .step-number {
-      background: var(--navy);
-      color: var(--gold);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 15px;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .step h3 {
-      color: var(--navy);
-      font-size: 15px;
-      margin-bottom: 8px;
-    }
-
-    .step p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* PORQUÊ ESCOLHER */
-
-    .reasons-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .reason {
-      background: white;
-      padding: 26px 22px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .reason-icon {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .reason h3 {
-      color: var(--navy);
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .reason p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* SOBRE */
-
-    .about-text {
-      max-width: 850px;
-      margin: auto;
-      text-align: center;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .about-text p + p {
-      margin-top: 16px;
-    }
-
-    /* CTA */
-
-    .cta {
-      background: linear-gradient(115deg, var(--navy), var(--navy-light));
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .cta h2 {
-      color: white;
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .cta p {
-      color: #E3EAF1;
-      margin: 0 auto 22px;
-      max-width: 650px;
-      font-size: 14px;
-    }
-
-    .cta .btn {
-      margin: 5px;
-    }
-
-    /* CONTACTOS */
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 950px;
-      margin: auto;
-    }
-
-    .contact-card {
-      background: white;
-      padding: 26px 18px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 4px 15px rgba(16,36,61,.04);
-    }
-
-    .contact-card .contact-icon {
-      font-size: 27px;
-      margin-bottom: 10px;
-    }
-
-    .contact-card h3 {
-      color: var(--navy);
-      font-size: 15px;
-      margin-bottom: 9px;
-    }
-
-    .contact-card p,
-    .contact-card a {
-      color: var(--muted);
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-card a {
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .contact-card a:hover {
-      color: var(--gold-dark);
-    }
-
-    .contact-action {
-      text-align: center;
-      margin-top: 30px;
-    }
-
-    /* RODAPÉ */
-
-    footer {
-      background: #0B1B2D;
-      color: #D9E1EA;
-      padding: 38px 6% 20px;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: var(--gold);
-      font-size: 19px;
-      letter-spacing: .5px;
-    }
-
-    footer p {
-      margin: 6px 0;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 19px;
-      margin: 19px 0;
-    }
-
-    .footer-links a {
-      color: #D9E1EA;
-      font-size: 12px;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold);
-    }
-
-    .footer-copy {
-      border-top: 1px solid rgba(255,255,255,.12);
-      padding-top: 17px;
-      margin-top: 20px;
-      color: #AAB8C8;
-      font-size: 11px;
-    }
-
-    /* RESPONSIVIDADE */
-
-    @media (max-width: 1050px) {
-      header {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .logo {
-        width: 100%;
-        text-align: center;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 650px) {
-      header {
-        padding: 13px 12px;
-        gap: 12px;
-      }
-
-      .logo {
-        font-size: 17px;
-      }
-
-      nav {
-        gap: 11px 15px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      .header-button {
-        padding: 9px 13px;
-      }
-
-      .banner {
-        width: calc(100% - 20px);
-        margin: 12px auto 17px;
-        border-radius: 6px;
-      }
-
-      .hero {
-        padding: 58px 20px;
-      }
-
-      .hero h1 {
-        font-size: 29px;
-      }
-
-      .hero p {
-        font-size: 14px;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-        max-width: 330px;
-        margin: auto;
-      }
-
-      section {
-        padding: 52px 5%;
-      }
-
-      .section-title {
-        margin-bottom: 30px;
-      }
-
-      .section-title h2 {
-        font-size: 25px;
-      }
-
-      .category-grid,
-      .steps-grid,
-      .reasons-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .category-card {
-        min-height: auto;
-      }
-
-      .highlights {
-        grid-template-columns: 1fr;
-        gap: 9px;
-        padding: 17px;
-      }
-
-      .highlight {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 12px;
-      }
-
-      .highlight:last-child {
-        border-bottom: none;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .property-box {
-        padding: 26px 17px;
-      }
-
-      .cta h2 {
-        font-size: 24px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cadete Business Center - CVs profissionais, aulas de Inglês, traduções, serviços administrativos, apoio à gestão, limpeza e manutenção de imóveis em Moçambique.">
+<meta name="theme-color" content="#10243D">
+<title>Cadete Business Center | Soluções e Prestação de Serviços</title>
+<style>
+:root{--navy:#10243D;--navy-light:#1D3B5C;--gold:#C5A15B;--gold-dark:#A98540;--white:#FFF;--background:#F5F7FA;--text:#26364A;--muted:#64748B;--green:#168B50;--border:#E5EAF0;--shadow:0 8px 28px rgba(16,36,61,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--background);color:var(--text);line-height:1.65}
+a{text-decoration:none}
+button,select{font:inherit}
+header{background:var(--navy);color:white;min-height:78px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:1000;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.logo{color:white;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.3px;white-space:nowrap}
+.logo span{color:var(--gold)}
+.logo small{display:block;color:#D9C08E;font-size:9px;letter-spacing:3px;margin-top:5px;font-weight:600}
+nav{display:flex;align-items:center;justify-content:center;gap:23px}
+nav a{color:#F4F6F8;font-size:13px;font-weight:600;transition:.25s}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--navy);padding:12px 21px;border-radius:5px;font-weight:700;font-size:14px;border:1px solid var(--gold);transition:.25s;cursor:pointer;text-align:center}
+.btn:hover{background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:white;border-color:rgba(255,255,255,.65)}
+.btn-outline:hover{background:white;color:var(--navy);border-color:white}
+.btn-whatsapp{background:var(--green);border-color:var(--green);color:white}
+.btn-whatsapp:hover{background:#11713F;border-color:#11713F}
+.header-button{white-space:nowrap;padding:10px 16px;font-size:12px}
+.banner{width:calc(100% - 48px);max-width:1440px;margin:22px auto;overflow:hidden;background:var(--navy);border-radius:10px;box-shadow:var(--shadow)}
+.banner img{display:block;width:100%;height:auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#10243D 0%,#1D3B5C 65%,#294D70 100%);color:white;padding:85px 7%}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%}
+.hero::before{width:340px;height:340px;border:1px solid rgba(197,161,91,.25);right:-100px;top:-130px}
+.hero::after{width:230px;height:230px;border:1px solid rgba(197,161,91,.2);right:70px;bottom:-160px}
+.hero-content{max-width:900px;margin:auto;text-align:center;position:relative;z-index:1}
+.hero-label{display:inline-block;color:var(--gold);border:1px solid rgba(197,161,91,.55);border-radius:30px;padding:6px 15px;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.2;max-width:850px;margin:0 auto 20px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:690px;margin:0 auto 30px;color:#E3EAF1;font-size:16px}
+.hero-buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.highlights{background:white;padding:23px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;box-shadow:0 5px 20px rgba(16,36,61,.04)}
+.highlight{text-align:center;padding:8px;border-right:1px solid var(--border)}
+.highlight:last-child{border-right:none}
+.highlight strong{display:block;color:var(--navy);font-size:15px}
+.highlight span{color:var(--muted);font-size:12px}
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:42px}
+.section-kicker{display:block;color:var(--gold-dark);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;margin-bottom:8px}
+.section-title h2{color:var(--navy);font-size:clamp(25px,3vw,32px);line-height:1.25;margin-bottom:12px}
+.section-title p{color:var(--muted);max-width:720px;margin:auto;font-size:15px}
+.gold-line{width:58px;height:3px;background:var(--gold);margin:15px auto;border-radius:5px}
+.soft-section{background:#EAF0F6}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}
+.category-card{position:relative;background:white;border-radius:9px;padding:30px 22px;box-shadow:var(--shadow);border:1px solid var(--border);transition:.3s;display:flex;flex-direction:column;min-height:265px}
+.category-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 13px 30px rgba(16,36,61,.12)}
+.category-icon{width:62px;height:62px;background:#F0F3F7;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:29px;margin-bottom:20px}
+.category-card h3{color:var(--navy);font-size:17px;margin-bottom:10px;line-height:1.35}
+.category-card p{color:var(--muted);font-size:13px;margin-bottom:20px;flex:1}
+.category-card a{color:var(--navy);font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:7px}
+.category-card a:hover{color:var(--gold-dark)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:19px;margin-top:25px}
+.service-card{background:white;padding:25px 23px;border-radius:8px;border:1px solid var(--border);box-shadow:0 4px 15px rgba(16,36,61,.045);transition:.25s}
+.service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D7C08E}
+.service-card h3{color:var(--navy);font-size:16px;line-height:1.4;margin-bottom:9px}
+.service-card p{color:var(--muted);font-size:13px}
+.service-card .price{color:var(--gold-dark);font-weight:800;font-size:24px;margin:14px 0}
+.service-card .btn{margin-top:14px}
+.notice{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+.section-action{text-align:center;margin-top:32px}
+.property-box{background:white;border-radius:10px;padding:34px 25px;max-width:780px;margin:40px auto 0;text-align:center;box-shadow:var(--shadow);border-top:3px solid var(--gold)}
+.property-box h3{color:var(--navy);font-size:21px;margin-bottom:8px}
+.property-box p{color:var(--muted);font-size:14px}
+.property-box select{display:block;max-width:460px;width:100%;margin:20px auto;padding:13px;border:1px solid #CCD5DF;border-radius:5px;font-size:14px;background:white;color:var(--text)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:white;padding:27px 18px;border-radius:8px;text-align:center;border:1px solid var(--border);box-shadow:0 4px 15px rgba(16,36,61,.04)}
+.step-number{background:var(--navy);color:var(--gold);width:46px;height:46px;border-radius:50%;display:flex;justify-content:center;align-items:center;margin:0 auto 15px;font-weight:800;font-size:18px}
+.step h3{color:var(--navy);font-size:15px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:13px}
+.reasons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reason{background:white;padding:26px 22px;border-radius:8px;border:1px solid var(--border);text-align:center}
+.reason-icon{font-size:28px;margin-bottom:12px}
+.reason h3{color:var(--navy);font-size:16px;margin-bottom:8px}
+.reason p{color:var(--muted);font-size:13px}
+.about-text{max-width:850px;margin:auto;text-align:center;color:var(--muted);font-size:15px}
+.about-text p+p{margin-top:16px}
+.cta{background:linear-gradient(115deg,var(--navy),var(--navy-light));color:white;text-align:center;padding:60px 20px}
+.cta h2{color:white;font-size:28px;margin-bottom:12px}
+.cta p{color:#E3EAF1;margin:0 auto 22px;max-width:650px;font-size:14px}
+.cta .btn{margin:5px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:950px;margin:auto}
+.contact-card{background:white;padding:26px 18px;text-align:center;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 15px rgba(16,36,61,.04)}
+.contact-card .contact-icon{font-size:27px;margin-bottom:10px}
+.contact-card h3{color:var(--navy);font-size:15px;margin-bottom:9px}
+.contact-card p,.contact-card a{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.contact-card a{color:var(--navy);font-weight:700}
+.contact-card a:hover{color:var(--gold-dark)}
+.contact-action{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+footer{background:#0B1B2D;color:#D9E1EA;padding:38px 6% 20px;text-align:center;font-size:13px}
+footer strong{color:var(--gold);font-size:19px;letter-spacing:.5px}
+footer p{margin:6px 0}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:19px;margin:19px 0}
+.footer-links a{color:#D9E1EA;font-size:12px}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{border-top:1px solid rgba(255,255,255,.12);padding-top:17px;margin-top:20px;color:#AAB8C8;font-size:11px}
+@media(max-width:1050px){
+html{scroll-padding-top:0}
+header{position:static;flex-wrap:wrap;justify-content:center}
+.logo{width:100%;text-align:center}
+nav{flex-wrap:wrap;gap:16px}
+.category-grid,.steps-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+header{padding:13px 12px;gap:12px}
+.logo{font-size:17px}
+nav{gap:11px 15px}
+nav a{font-size:12px}
+.header-button{padding:9px 13px}
+.banner{width:calc(100% - 20px);margin:12px auto 17px;border-radius:6px}
+.hero{padding:58px 20px}
+.hero h1{font-size:29px}
+.hero p{font-size:14px}
+.hero-buttons{flex-direction:column;align-items:stretch;max-width:330px;margin:auto}
+section{padding:52px 5%}
+.section-title{margin-bottom:30px}
+.section-title h2{font-size:25px}
+.category-grid,.steps-grid,.reasons-grid,.contact-grid,.services-grid{grid-template-columns:1fr}
+.category-card{min-height:auto}
+.highlights{grid-template-columns:1fr;gap:9px;padding:17px}
+.highlight{border-right:none;border-bottom:1px solid var(--border);padding:12px}
+.highlight:last-child{border-bottom:none}
+.property-box{padding:26px 17px}
+.cta h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
 </head>
-
 <body>
-
 <header>
-
-  <a href="#inicio" class="logo">
-    CADETE <span>BUSINESS CENTER</span>
-    <small>PRESTAÇÃO DE SERVIÇOS</small>
-  </a>
-
-  <nav aria-label="Menu principal">
-    <a href="#inicio">Início</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#sobre">Sobre nós</a>
-    <a href="#precos">Preços</a>
-    <a href="#contacto">Contactos</a>
-  </nav>
-
-  <a href="#servicos" class="btn header-button">Solicitar serviço</a>
-
+<a href="#inicio" class="logo">CADETE <span>BUSINESS CENTER</span><small>PRESTAÇÃO DE SERVIÇOS</small></a>
+<nav aria-label="Menu principal">
+<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#precos">Preços</a><a href="#contacto">Contactos</a>
+</nav>
+<a href="#servicos" class="btn header-button">Solicitar serviço</a>
 </header>
 
-<!-- BANNER INSTITUCIONAL -->
-
-<div class="banner">
-  <img
-    src="cbc-banner.webp.jpeg"
-    alt="Cadete Business Center - Prestação de Serviços">
-</div>
+<div class="banner"><img src="cbc-banner.webp.jpeg" alt="Cadete Business Center - Prestação de Serviços"></div>
 
 <main>
-
-  <!-- PÁGINA INICIAL -->
-
-  <div class="hero" id="inicio">
-    <div class="hero-content">
-
-      <span class="hero-label">CADETE BUSINESS CENTER</span>
-
-      <h1>
-        Soluções profissionais para
-        <span>particulares e empresas</span>
-      </h1>
-
-      <p>
-        Encontre apoio em carreira e emprego, línguas e traduções,
-        serviços administrativos e imóveis. Soluções práticas,
-        atendimento personalizado e acompanhamento dos seus pedidos.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#servicos" class="btn">Explorar serviços</a>
-
-        <a
-          href="https://wa.me/258845058349"
-          class="btn btn-outline"
-          target="_blank"
-          rel="noopener">
-          Falar connosco
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- DESTAQUES -->
-
-  <div class="highlights">
-
-    <div class="highlight">
-      <strong>Particulares e empresas</strong>
-      <span>Soluções para diferentes necessidades</span>
-    </div>
-
-    <div class="highlight">
-      <strong>Várias áreas de serviços</strong>
-      <span>Apoio profissional num só lugar</span>
-    </div>
-
-    <div class="highlight">
-      <strong>Atendimento personalizado</strong>
-      <span>Pedidos e orçamentos sob consulta</span>
-    </div>
-
-  </div>
-
-  <!-- ÁREAS DE ATUAÇÃO -->
-
-  <section id="servicos">
-
-    <div class="section-title">
-      <span class="section-kicker">As nossas áreas</span>
-      <h2>Como podemos ajudar?</h2>
-      <div class="gold-line"></div>
-      <p>
-        Conheça as nossas áreas de prestação de serviços
-        e escolha a solução adequada às suas necessidades.
-      </p>
-    </div>
-
-    <div class="category-grid">
-
-      <div class="category-card">
-        <div class="category-icon">📄</div>
-        <h3>Carreira e Emprego</h3>
-        <p>
-          CVs profissionais, cartas de candidatura,
-          fichas profissionais e apoio em processos de emprego.
-        </p>
-        <a href="#carreira">Conhecer serviços →</a>
-      </div>
-
-      <div class="category-card">
-        <div class="category-icon">🌐</div>
-        <h3>Línguas e Traduções</h3>
-        <p>
-          Aulas de Inglês, gramática, conversação,
-          traduções e revisão de textos.
-        </p>
-        <a href="#linguas">Conhecer serviços →</a>
-      </div>
-
-      <div class="category-card">
-        <div class="category-icon">💻</div>
-        <h3>Serviços Administrativos e Apoio à Gestão</h3>
-        <p>
-          Registo e controlo financeiro, controlo de stock,
-          contas a pagar e a receber, relatórios administrativos
-          e organização documental.
-        </p>
-        <a href="#administrativos">Conhecer serviços →</a>
-      </div>
-
-      <div class="category-card">
-        <div class="category-icon">🏠</div>
-        <h3>Imóveis e Manutenção</h3>
-        <p>
-          Limpeza, pintura, canalização, carpintaria
-          e preparação de imóveis.
-        </p>
-        <a href="#imoveis">Conhecer serviços →</a>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CARREIRA E EMPREGO -->
-
-  <section id="carreira" class="soft-section">
-
-    <div class="section-title">
-      <span class="section-kicker">O seu futuro profissional</span>
-      <h2>Carreira e Emprego</h2>
-      <div class="gold-line"></div>
-      <p>
-        Prepare os seus documentos profissionais
-        e esteja mais perto de novas oportunidades.
-      </p>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <h3>CV Profissional</h3>
-        <p>Criação e organização de currículos profissionais.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Cartas de Pedido de Emprego</h3>
-        <p>Cartas formais adaptadas às oportunidades de emprego.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Carta de Apresentação</h3>
-        <p>Apresente as suas competências e experiência com confiança.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Actualização de CV</h3>
-        <p>Melhoria e actualização de currículos já existentes.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Ficha Profissional</h3>
-        <p>Apoio na organização dos seus dados e informações profissionais.</p>
-        <a href="ficha-recolha-profissional.html" class="btn">
-          Preencher ficha
-        </a>
-      </div>
-
-    </div>
-
-    <div class="section-action">
-      <a href="formulario.html" class="btn">
-        Solicitar CV ou Carta
-      </a>
-    </div>
-
-  </section>
-
-  <!-- LÍNGUAS E TRADUÇÕES -->
-
-  <section id="linguas">
-
-    <div class="section-title">
-      <span class="section-kicker">Comunicação e aprendizagem</span>
-      <h2>Línguas e Traduções</h2>
-      <div class="gold-line"></div>
-      <p>
-        Desenvolva as suas competências linguísticas
-        e comunique com mais confiança.
-      </p>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <h3>Inglês para Iniciantes</h3>
-        <p>Aprendizagem dos fundamentos da língua inglesa, desde o início.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Gramática e Vocabulário</h3>
-        <p>Aprenda regras gramaticais e aumente o seu vocabulário.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Conversação e Pronúncia</h3>
-        <p>Pratique a comunicação oral e melhore a sua pronúncia.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Aulas Individuais e em Pequenos Grupos</h3>
-        <p>Modalidades ajustadas à procura e à preferência dos alunos.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Aulas Presenciais e Online</h3>
-        <p>Escolha a modalidade mais conveniente para a sua disponibilidade.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Pacotes de Aulas</h3>
-        <p>Aulas individuais e pacotes mensais, mediante disponibilidade.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Tradução Inglês – Português</h3>
-        <p>Tradução de textos e documentos entre Inglês e Português.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Tradução Português – Inglês</h3>
-        <p>Tradução de textos e documentos entre Português e Inglês.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Revisão de Textos</h3>
-        <p>Revisão linguística e melhoria da clareza dos textos.</p>
-      </div>
-
-    </div>
-
-    <p class="notice">
-      Preços das aulas e traduções sob consulta.
-      A disponibilidade das aulas depende da organização das turmas.
-    </p>
-
-    <div class="section-action">
-      <a
-        class="btn btn-whatsapp"
-        href="https://wa.me/258845058349?text=Olá!%20Gostaria%20de%20informações%20sobre%20aulas%20de%20Inglês%20e%20traduções."
-        target="_blank"
-        rel="noopener">
-        Consultar aulas e traduções
-      </a>
-    </div>
-
-  </section>
-
-  <!-- SERVIÇOS ADMINISTRATIVOS E APOIO À GESTÃO -->
-
-  <section id="administrativos" class="soft-section">
-
-    <div class="section-title">
-      <span class="section-kicker">Organização e controlo</span>
-      <h2>Serviços Administrativos e Apoio à Gestão</h2>
-      <div class="gold-line"></div>
-      <p>
-        Apoiamos particulares, empreendedores e pequenas empresas
-        na organização documental, registo de movimentos e controlo
-        administrativo das suas actividades.
-      </p>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <h3>Registo e Controlo Financeiro</h3>
-        <p>
-          Registo de receitas, despesas, compras e vendas,
-          com elaboração de mapas de caixa para acompanhar
-          os movimentos financeiros do negócio.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h3>Controlo de Stock e Mercadorias</h3>
-        <p>
-          Criação de fichas de stock e controlo de entradas,
-          saídas e saldos de mercadorias.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h3>Controlo de Contas a Pagar e a Receber</h3>
-        <p>
-          Organização de dívidas de clientes, valores a receber,
-          contas de fornecedores e compromissos financeiros.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h3>Relatórios Administrativos e de Gestão</h3>
-        <p>
-          Preparação de relatórios mensais de vendas,
-          receitas, despesas e movimentos do negócio,
-          facilitando o acompanhamento das actividades.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h3>Organização de Arquivos e Documentos</h3>
-        <p>
-          Classificação e organização de documentos
-          físicos e digitais para facilitar a consulta,
-          localização e conservação da informação.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <h3>Orçamentos e Instrumentos Administrativos</h3>
-        <p>
-          Preparação de orçamentos para abertura de negócios
-          e criação de modelos de recibos, fichas de controlo
-          e registos internos.
-        </p>
-      </div>
-
-    </div>
-
-    <p class="notice">
-      Preços sob consulta, conforme o tipo de serviço
-      e a complexidade do trabalho. Os serviços são de apoio
-      administrativo e controlo interno, não incluindo
-      contabilidade certificada ou auditoria.
-    </p>
-
-    <div class="section-action">
-      <a
-        class="btn btn-whatsapp"
-        href="https://wa.me/258845058349?text=Olá!%20Gostaria%20de%20solicitar%20um%20serviço%20administrativo%20ou%20de%20apoio%20à%20gestão."
-        target="_blank"
-        rel="noopener">
-        Solicitar serviço administrativo
-      </a>
-    </div>
-
-  </section>
-
-  <!-- PREÇOS -->
-
-  <section id="precos">
-
-    <div class="section-title">
-      <span class="section-kicker">Preços transparentes</span>
-      <h2>Preços dos serviços</h2>
-      <div class="gold-line"></div>
-      <p>
-        Consulte os preços dos nossos serviços
-        de carreira e emprego.
-      </p>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <h3>CV Profissional</h3>
-        <p>Criação de currículo profissional.</p>
-        <div class="price">300 MT</div>
-        <a class="btn" href="formulario.html">Solicitar</a>
-      </div>
-
-      <div class="service-card">
-        <h3>Carta de Pedido de Emprego</h3>
-        <p>Carta formal para candidatura a emprego.</p>
-        <div class="price">150 MT</div>
-        <a class="btn" href="formulario.html">Solicitar</a>
-      </div>
-
-      <div class="service-card">
-        <h3>Carta de Apresentação</h3>
-        <p>Apresentação das suas qualificações.</p>
-        <div class="price">150 MT</div>
-        <a class="btn" href="formulario.html">Solicitar</a>
-      </div>
-
-      <div class="service-card">
-        <h3>Actualização de CV</h3>
-        <p>Melhoria e actualização do currículo.</p>
-        <div class="price">150 MT</div>
-        <a class="btn" href="formulario.html">Solicitar</a>
-      </div>
-
-      <div class="service-card">
-        <h3>CV + Carta</h3>
-        <p>Pacote completo para candidatura.</p>
-        <div class="price">350 MT</div>
-        <a class="btn" href="formulario.html">Solicitar</a>
-      </div>
-
-    </div>
-
-    <p class="notice">
-      O pagamento é efectuado antes do início do trabalho.
-      Após a confirmação do pagamento, iniciaremos a preparação do documento.
-    </p>
-
-  </section>
-
-  <!-- IMÓVEIS E MANUTENÇÃO -->
-
-  <section id="imoveis" class="soft-section">
-
-    <div class="section-title">
-      <span class="section-kicker">Conservação e valorização</span>
-      <h2>Imóveis e Manutenção</h2>
-      <div class="gold-line"></div>
-      <p>
-        Apoio na conservação, preparação e valorização de imóveis.
-      </p>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <h3>Limpeza Geral</h3>
-        <p>Limpeza de casas, apartamentos e outros espaços.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Pintura</h3>
-        <p>Pintura e renovação de interiores.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Carpintaria</h3>
-        <p>Pequenos trabalhos e reparações em madeira.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Canalização</h3>
-        <p>Apoio com torneiras, fugas, tubagens, sanitas e lavatórios.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Reparação de Equipamentos</h3>
-        <p>Coordenação de assistência para ar condicionado, geleiras e máquinas de lavar.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Preparação de Imóveis</h3>
-        <p>Limpeza, pintura e pequenas reparações antes de receber novos inquilinos.</p>
-      </div>
-
-      <div class="service-card">
-        <h3>Apoio no Arrendamento</h3>
-        <p>Divulgação do imóvel e encaminhamento de potenciais interessados.</p>
-      </div>
-
-    </div>
-
-    <div class="property-box">
-
-      <h3>Solicitar orçamento para imóvel</h3>
-
-      <p>Escolha o serviço pretendido e envie o seu pedido pelo WhatsApp.</p>
-
-      <select id="imovel-servico" aria-label="Escolher serviço para orçamento">
-        <option>Limpeza Geral</option>
-        <option>Pintura</option>
-        <option>Carpintaria</option>
-        <option>Canalização</option>
-        <option>Reparação de Equipamentos</option>
-        <option>Preparação de Imóveis</option>
-        <option>Apoio no Arrendamento</option>
-      </select>
-
-      <a
-        class="btn btn-whatsapp"
-        id="imovel-whatsapp"
-        href="https://wa.me/258875058349"
-        target="_blank"
-        rel="noopener">
-        Pedir orçamento pelo WhatsApp
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- COMO FUNCIONA -->
-
-  <section>
-
-    <div class="section-title">
-      <span class="section-kicker">Processo simples</span>
-      <h2>Como funciona?</h2>
-      <div class="gold-line"></div>
-      <p>
-        Conheça as etapas para solicitar e acompanhar
-        os nossos serviços.
-      </p>
-    </div>
-
-    <div class="steps-grid">
-
-      <div class="step">
-        <div class="step-number">1</div>
-        <h3>Escolha o serviço</h3>
-        <p>Identifique a área e o serviço de que precisa.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">2</div>
-        <h3>Envie o pedido</h3>
-        <p>Entre em contacto connosco ou preencha o formulário disponível.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">3</div>
-        <h3>Receba a resposta</h3>
-        <p>Apresentaremos os detalhes e o orçamento, quando aplicável.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">4</div>
-        <h3>Realização do serviço</h3>
-        <p>Após a confirmação, damos seguimento ao serviço solicitado.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- PORQUÊ ESCOLHER -->
-
-  <section class="soft-section">
-
-    <div class="section-title">
-      <span class="section-kicker">O nosso compromisso</span>
-      <h2>Porquê escolher o Cadete Business Center?</h2>
-      <div class="gold-line"></div>
-      <p>
-        Procuramos tornar o acesso aos serviços mais simples,
-        organizado e conveniente.
-      </p>
-    </div>
-
-    <div class="reasons-grid">
-
-      <div class="reason">
-        <div class="reason-icon">🤝</div>
-        <h3>Atendimento personalizado</h3>
-        <p>Procuramos compreender as necessidades de cada cliente e orientar o pedido.</p>
-      </div>
-
-      <div class="reason">
-        <div class="reason-icon">📋</div>
-        <h3>Organização</h3>
-        <p>Os pedidos são encaminhados de acordo com o serviço solicitado.</p>
-      </div>
-
-      <div class="reason">
-        <div class="reason-icon">🏢</div>
-        <h3>Várias áreas de atuação</h3>
-        <p>Diferentes soluções para particulares e empresas num único espaço.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- SOBRE NÓS -->
-
-  <section id="sobre">
-
-    <div class="section-title">
-      <span class="section-kicker">Conheça-nos</span>
-      <h2>Sobre o Cadete Business Center</h2>
-      <div class="gold-line"></div>
-    </div>
-
-    <div class="about-text">
-
-      <p>
-        O Cadete Business Center é uma iniciativa de prestação de serviços
-        orientada para particulares e empresas, com soluções nas áreas
-        de carreira e emprego, línguas e traduções, serviços administrativos
-        e imóveis.
-      </p>
-
-      <p>
-        Trabalhamos para oferecer atendimento personalizado,
-        organização e soluções adequadas às necessidades de cada cliente.
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- CHAMADA PARA CONTACTO -->
-
-  <div class="cta">
-
-    <h2>Tem um serviço em mente?</h2>
-
-    <p>
-      Fale connosco, apresente a sua necessidade
-      e solicite informações ou um orçamento.
-    </p>
-
-    <a href="#contacto" class="btn">Ver contactos</a>
-
-    <a
-      href="https://wa.me/258845058349"
-      class="btn btn-outline"
-      target="_blank"
-      rel="noopener">
-      Contactar pelo WhatsApp
-    </a>
-
-  </div>
-
-  <!-- CONTACTOS -->
-
-  <section id="contacto">
-
-    <div class="section-title">
-      <span class="section-kicker">Estamos disponíveis</span>
-      <h2>Fale connosco</h2>
-      <div class="gold-line"></div>
-      <p>
-        Estamos disponíveis para receber o seu pedido
-        e esclarecer dúvidas.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-card">
-        <div class="contact-icon">📄</div>
-        <h3>CVs e serviços profissionais</h3>
-        <p>
-          <a href="https://wa.me/258845058349" target="_blank" rel="noopener">
-            +258 84 505 8349
-          </a>
-        </p>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">🏠</div>
-        <h3>Imóveis e manutenção</h3>
-        <p>
-          <a href="https://wa.me/258875058349" target="_blank" rel="noopener">
-            +258 87 505 8349
-          </a>
-        </p>
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <h3>E-mail</h3>
-        <p>
-          <a href="mailto:sofalink.beira@gmail.com">
-            sofalink.beira@gmail.com
-          </a>
-        </p>
-      </div>
-
-    </div>
-
-    <div class="contact-action">
-      <a href="formulario.html" class="btn">
-        Solicitar CV ou Carta
-      </a>
-
-      <a
-        href="https://wa.me/258845058349"
-        class="btn btn-whatsapp"
-        target="_blank"
-        rel="noopener">
-        Contactar pelo WhatsApp
-      </a>
-    </div>
-
-  </section>
-
+<div class="hero" id="inicio">
+<div class="hero-content">
+<span class="hero-label">CADETE BUSINESS CENTER</span>
+<h1>Soluções profissionais para <span>particulares e empresas</span></h1>
+<p>Encontre apoio em carreira e emprego, línguas e traduções, serviços administrativos e imóveis. Soluções práticas, atendimento personalizado e acompanhamento dos seus pedidos.</p>
+<div class="hero-buttons">
+<a href="#servicos" class="btn">Explorar serviços</a>
+<a href="https://wa.me/258845058349" class="btn btn-outline" target="_blank" rel="noopener">Falar connosco</a>
+</div>
+</div>
+</div>
+
+<div class="highlights">
+<div class="highlight"><strong>Particulares e empresas</strong><span>Soluções para diferentes necessidades</span></div>
+<div class="highlight"><strong>Várias áreas de serviços</strong><span>Apoio profissional num só lugar</span></div>
+<div class="highlight"><strong>Atendimento personalizado</strong><span>Pedidos e orçamentos sob consulta</span></div>
+</div>
+
+<section id="servicos">
+<div class="section-title"><span class="section-kicker">As nossas áreas</span><h2>Como podemos ajudar?</h2><div class="gold-line"></div>
+<p>Conheça as nossas áreas de prestação de serviços e escolha a solução adequada às suas necessidades.</p></div>
+<div class="category-grid">
+<div class="category-card"><div class="category-icon">📄</div><h3>Carreira e Emprego</h3><p>CVs profissionais, cartas de candidatura, fichas profissionais e apoio em processos de emprego.</p><a href="#carreira">Conhecer serviços →</a></div>
+<div class="category-card"><div class="category-icon">🌐</div><h3>Línguas e Traduções</h3><p>Aulas de Inglês, gramática, conversação, traduções e revisão de textos.</p><a href="#linguas">Conhecer serviços →</a></div>
+<div class="category-card"><div class="category-icon">💻</div><h3>Serviços Administrativos e Apoio à Gestão</h3><p>Registo e controlo financeiro, controlo de stock, contas a pagar e a receber, relatórios administrativos e organização documental.</p><a href="#administrativos">Conhecer serviços →</a></div>
+<div class="category-card"><div class="category-icon">🏠</div><h3>Imóveis e Manutenção</h3><p>Limpeza, pintura, canalização, carpintaria e preparação de imóveis.</p><a href="#imoveis">Conhecer serviços →</a></div>
+</div>
+</section>
+
+<section id="carreira" class="soft-section">
+<div class="section-title"><span class="section-kicker">O seu futuro profissional</span><h2>Carreira e Emprego</h2><div class="gold-line"></div>
+<p>Prepare os seus documentos profissionais e esteja mais perto de novas oportunidades.</p></div>
+<div class="services-grid">
+<div class="service-card"><h3>CV Profissional</h3><p>Criação e organização de currículos profissionais.</p></div>
+<div class="service-card"><h3>Cartas de Pedido de Emprego</h3><p>Cartas formais adaptadas às oportunidades de emprego.</p></div>
+<div class="service-card"><h3>Carta de Apresentação</h3><p>Apresente as suas competências e experiência com confiança.</p></div>
+<div class="service-card"><h3>Actualização de CV</h3><p>Melhoria e actualização de currículos já existentes.</p></div>
+<div class="service-card"><h3>Ficha Profissional</h3><p>Apoio na organização dos seus dados e informações profissionais.</p><a href="ficha-recolha-profissional.html" class="btn">Preencher ficha</a></div>
+</div>
+<div class="section-action"><a href="formulario.html" class="btn">Solicitar CV ou Carta</a></div>
+</section>
+
+<section id="linguas">
+<div class="section-title"><span class="section-kicker">Comunicação e aprendizagem</span><h2>Línguas e Traduções</h2><div class="gold-line"></div>
+<p>Desenvolva as suas competências linguísticas e comunique com mais confiança.</p></div>
+<div class="services-grid">
+<div class="service-card"><h3>Inglês para Iniciantes</h3><p>Aprendizagem dos fundamentos da língua inglesa, desde o início.</p></div>
+<div class="service-card"><h3>Gramática e Vocabulário</h3><p>Aprenda regras gramaticais e aumente o seu vocabulário.</p></div>
+<div class="service-card"><h3>Conversação e Pronúncia</h3><p>Pratique a comunicação oral e melhore a sua pronúncia.</p></div>
+<div class="service-card"><h3>Aulas Individuais e em Pequenos Grupos</h3><p>Modalidades ajustadas à procura e à preferência dos alunos.</p></div>
+<div class="service-card"><h3>Aulas Presenciais e Online</h3><p>Escolha a modalidade mais conveniente para a sua disponibilidade.</p></div>
+<div class="service-card"><h3>Pacotes de Aulas</h3><p>Aulas individuais e pacotes mensais, mediante disponibilidade.</p></div>
+<div class="service-card"><h3>Tradução Inglês – Português</h3><p>Tradução de textos e documentos entre Inglês e Português.</p></div>
+<div class="service-card"><h3>Tradução Português – Inglês</h3><p>Tradução de textos e documentos entre Português e Inglês.</p></div>
+<div class="service-card"><h3>Revisão de Textos</h3><p>Revisão linguística e melhoria da clareza dos textos.</p></div>
+</div>
+<p class="notice">Preços das aulas e traduções sob consulta. A disponibilidade das aulas depende da organização das turmas.</p>
+<div class="section-action"><a class="btn btn-whatsapp" href="https://wa.me/258845058349?text=Olá!%20Gostaria%20de%20informações%20sobre%20aulas%20de%20Inglês%20e%20traduções." target="_blank" rel="noopener">Consultar aulas e traduções</a></div>
+</section>
+
+<section id="administrativos" class="soft-section">
+<div class="section-title"><span class="section-kicker">Organização e controlo</span><h2>Serviços Administrativos e Apoio à Gestão</h2><div class="gold-line"></div>
+<p>Apoiamos particulares, empreendedores e pequenas empresas na organização documental, registo de movimentos e controlo administrativo das suas actividades.</p></div>
+<div class="services-grid">
+<div class="service-card"><h3>Registo e Controlo Financeiro</h3><p>Registo de receitas, despesas, compras e vendas, com elaboração de mapas de caixa para acompanhar os movimentos financeiros do negócio.</p></div>
+<div class="service-card"><h3>Controlo de Stock e Mercadorias</h3><p>Criação de fichas de stock e controlo de entradas, saídas e saldos de mercadorias.</p></div>
+<div class="service-card"><h3>Controlo de Contas a Pagar e a Receber</h3><p>Organização de dívidas de clientes, valores a receber, contas de fornecedores e compromissos financeiros.</p></div>
+<div class="service-card"><h3>Relatórios Administrativos e de Gestão</h3><p>Preparação de relatórios mensais de vendas, receitas, despesas e movimentos do negócio, facilitando o acompanhamento das actividades.</p></div>
+<div class="service-card"><h3>Organização de Arquivos e Documentos</h3><p>Classificação e organização de documentos físicos e digitais para facilitar a consulta, localização e conservação da informação.</p></div>
+<div class="service-card"><h3>Orçamentos e Instrumentos Administrativos</h3><p>Preparação de orçamentos para abertura de negócios e criação de modelos de recibos, fichas de controlo e registos internos.</p></div>
+</div>
+<p class="notice">Preços sob consulta, conforme o tipo de serviço e a complexidade do trabalho. Os serviços são de apoio administrativo e controlo interno, não incluindo contabilidade certificada ou auditoria.</p>
+<div class="section-action"><a class="btn btn-whatsapp" href="https://wa.me/258845058349?text=Olá!%20Gostaria%20de%20solicitar%20um%20serviço%20administrativo%20ou%20de%20apoio%20à%20gestão." target="_blank" rel="noopener">Solicitar serviço administrativo</a></div>
+</section>
+
+<section id="precos">
+<div class="section-title"><span class="section-kicker">Preços transparentes</span><h2>Preços dos serviços</h2><div class="gold-line"></div>
+<p>Consulte os preços dos nossos serviços de carreira e emprego.</p></div>
+<div class="services-grid">
+<div class="service-card"><h3>CV Profissional</h3><p>Criação de currículo profissional.</p><div class="price">300 MT</div><a class="btn" href="formulario.html">Solicitar</a></div>
+<div class="service-card"><h3>Carta de Pedido de Emprego</h3><p>Carta formal para candidatura a emprego.</p><div class="price">150 MT</div><a class="btn" href="formulario.html">Solicitar</a></div>
+<div class="service-card"><h3>Carta de Apresentação</h3><p>Apresentação das suas qualificações.</p><div class="price">150 MT</div><a class="btn" href="formulario.html">Solicitar</a></div>
+<div class="service-card"><h3>Actualização de CV</h3><p>Melhoria e actualização do currículo.</p><div class="price">150 MT</div><a class="btn" href="formulario.html">Solicitar</a></div>
+<div class="service-card"><h3>CV + Carta</h3><p>Pacote completo para candidatura.</p><div class="price">350 MT</div><a class="btn" href="formulario.html">Solicitar</a></div>
+</div>
+<p class="notice">O pagamento é efectuado antes do início do trabalho. Após a confirmação do pagamento, iniciaremos a preparação do documento.</p>
+</section>
+
+<section id="imoveis" class="soft-section">
+<div class="section-title"><span class="section-kicker">Conservação e valorização</span><h2>Imóveis e Manutenção</h2><div class="gold-line"></div>
+<p>Apoio na conservação, preparação e valorização de imóveis.</p></div>
+<div class="services-grid">
+<div class="service-card"><h3>Limpeza Geral</h3><p>Limpeza de casas, apartamentos e outros espaços.</p></div>
+<div class="service-card"><h3>Pintura</h3><p>Pintura e renovação de interiores.</p></div>
+<div class="service-card"><h3>Carpintaria</h3><p>Pequenos trabalhos e reparações em madeira.</p></div>
+<div class="service-card"><h3>Canalização</h3><p>Apoio com torneiras, fugas, tubagens, sanitas e lavatórios.</p></div>
+<div class="service-card"><h3>Reparação de Equipamentos</h3><p>Coordenação de assistência para ar condicionado, geleiras e máquinas de lavar.</p></div>
+<div class="service-card"><h3>Preparação de Imóveis</h3><p>Limpeza, pintura e pequenas reparações antes de receber novos inquilinos.</p></div>
+<div class="service-card"><h3>Apoio no Arrendamento</h3><p>Divulgação do imóvel e encaminhamento de potenciais interessados.</p></div>
+</div>
+<div class="property-box">
+<h3>Solicitar orçamento para imóvel</h3>
+<p>Escolha o serviço pretendido e envie o seu pedido pelo WhatsApp.</p>
+<select id="imovel-servico" aria-label="Escolher serviço para orçamento">
+<option>Limpeza Geral</option><option>Pintura</option><option>Carpintaria</option><option>Canalização</option><option>Reparação de Equipamentos</option><option>Preparação de Imóveis</option><option>Apoio no Arrendamento</option>
+</select>
+<a class="btn btn-whatsapp" id="imovel-whatsapp" href="https://wa.me/258875058349" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a>
+</div>
+</section>
+
+<section>
+<div class="section-title"><span class="section-kicker">Processo simples</span><h2>Como funciona?</h2><div class="gold-line"></div>
+<p>Conheça as etapas para solicitar e acompanhar os nossos serviços.</p></div>
+<div class="steps-grid">
+<div class="step"><div class="step-number">1</div><h3>Escolha o serviço</h3><p>Identifique a área e o serviço de que precisa.</p></div>
+<div class="step"><div class="step-number">2</div><h3>Envie o pedido</h3><p>Entre em contacto connosco ou preencha o formulário disponível.</p></div>
+<div class="step"><div class="step-number">3</div><h3>Receba a resposta</h3><p>Apresentaremos os detalhes e o orçamento, quando aplicável.</p></div>
+<div class="step"><div class="step-number">4</div><h3>Realização do serviço</h3><p>Após a confirmação, damos seguimento ao serviço solicitado.</p></div>
+</div>
+</section>
+
+<section class="soft-section">
+<div class="section-title"><span class="section-kicker">O nosso compromisso</span><h2>Porquê escolher o Cadete Business Center?</h2><div class="gold-line"></div>
+<p>Procuramos tornar o acesso aos serviços mais simples, organizado e conveniente.</p></div>
+<div class="reasons-grid">
+<div class="reason"><div class="reason-icon">🤝</div><h3>Atendimento personalizado</h3><p>Procuramos compreender as necessidades de cada cliente e orientar o pedido.</p></div>
+<div class="reason"><div class="reason-icon">📋</div><h3>Organização</h3><p>Os pedidos são encaminhados de acordo com o serviço solicitado.</p></div>
+<div class="reason"><div class="reason-icon">🏢</div><h3>Várias áreas de actuação</h3><p>Diferentes soluções para particulares e empresas num único espaço.</p></div>
+</div>
+</section>
+
+<section id="sobre">
+<div class="section-title"><span class="section-kicker">Conheça-nos</span><h2>Sobre o Cadete Business Center</h2><div class="gold-line"></div></div>
+<div class="about-text">
+<p>O Cadete Business Center é uma iniciativa de prestação de serviços orientada para particulares e empresas, com soluções nas áreas de carreira e emprego, línguas e traduções, serviços administrativos e imóveis.</p>
+<p>Trabalhamos para oferecer atendimento personalizado, organização e soluções adequadas às necessidades de cada cliente.</p>
+</div>
+</section>
+
+<div class="cta">
+<h2>Tem um serviço em mente?</h2>
+<p>Fale connosco, apresente a sua necessidade e solicite informações ou um orçamento.</p>
+<a href="#contacto" class="btn">Ver contactos</a>
+<a href="https://wa.me/258845058349" class="btn btn-outline" target="_blank" rel="noopener">Contactar pelo WhatsApp</a>
+</div>
+
+<section id="contacto">
+<div class="section-title"><span class="section-kicker">Estamos disponíveis</span><h2>Fale connosco</h2><div class="gold-line"></div>
+<p>Estamos disponíveis para receber o seu pedido e esclarecer dúvidas.</p></div>
+<div class="contact-grid">
+<div class="contact-card"><div class="contact-icon">📄</div><h3>CVs e serviços profissionais</h3><p><a href="https://wa.me/258845058349" target="_blank" rel="noopener">+258 84 505 8349</a></p></div>
+<div class="contact-card"><div class="contact-icon">🏠</div><h3>Imóveis e manutenção</h3><p><a href="https://wa.me/258875058349" target="_blank" rel="noopener">+258 87 505 8349</a></p></div>
+<div class="contact-card"><div class="contact-icon">✉️</div><h3>E-mail</h3><p><a href="mailto:cadetebusiness.c@gmail.com">cadetebusiness.c@gmail.com</a></p></div>
+</div>
+<div class="contact-action">
+<a href="formulario.html" class="btn">Solicitar CV ou Carta</a>
+<a href="https://wa.me/258845058349" class="btn btn-whatsapp" target="_blank" rel="noopener">Contactar pelo WhatsApp</a>
+</div>
+</section>
 </main>
 
-<!-- RODAPÉ -->
-
 <footer>
-
-  <p><strong>CADETE BUSINESS CENTER</strong></p>
-  <p>PRESTAÇÃO DE SERVIÇOS</p>
-  <p>Soluções profissionais para particulares e empresas.</p>
-
-  <div class="footer-links">
-    <a href="#inicio">Início</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#sobre">Sobre nós</a>
-    <a href="#precos">Preços</a>
-    <a href="#contacto">Contactos</a>
-  </div>
-
-  <div class="footer-copy">
-    Moçambique | © 2026 Cadete Business Center
-  </div>
-
+<p><strong>CADETE BUSINESS CENTER</strong></p>
+<p>PRESTAÇÃO DE SERVIÇOS</p>
+<p>Soluções profissionais para particulares e empresas.</p>
+<div class="footer-links"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#precos">Preços</a><a href="#contacto">Contactos</a></div>
+<div class="footer-copy">Moçambique | © 2026 Cadete Business Center</div>
 </footer>
 
 <script>
-  const seletorImovel = document.getElementById("imovel-servico");
-  const botaoImovel = document.getElementById("imovel-whatsapp");
+const seletorImovel = document.getElementById("imovel-servico");
+const botaoImovel = document.getElementById("imovel-whatsapp");
 
-  function atualizarLinkImovel() {
-    const servico = seletorImovel.value;
+function atualizarLinkImovel() {
+  const mensagem = "Olá, Cadete Business Center! Gostaria de solicitar um orçamento para: " +
+    seletorImovel.value + ". Podem contactar-me para combinar os detalhes?";
+  botaoImovel.href = "https://wa.me/258875058349?text=" + encodeURIComponent(mensagem);
+}
 
-    const mensagem =
-      "Olá, Cadete Business Center! Gostaria de solicitar um orçamento para: " +
-      servico +
-      ". Podem contactar-me para combinar os detalhes?";
-
-    botaoImovel.href =
-      "https://wa.me/258875058349?text=" +
-      encodeURIComponent(mensagem);
-  }
-
-  seletorImovel.addEventListener("change", atualizarLinkImovel);
-
-  atualizarLinkImovel();
+seletorImovel.addEventListener("change", atualizarLinkImovel);
+atualizarLinkImovel();
 </script>
-
 </body>
 </html>
