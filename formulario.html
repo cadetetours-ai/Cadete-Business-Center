@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -27,132 +26,64 @@ button:disabled{opacity:.6;cursor:wait}
 </head>
 <body>
 <div class="container">
-
 <header>
 <h1>CADETE BUSINESS CENTER</h1>
 <p>Pedido de CV e Cartas Profissionais</p>
 <p>Soluções inteligentes para o seu sucesso</p>
 </header>
-
 <p style="margin-top:20px">Preencha os seus dados com atenção. As informações serão utilizadas para preparar o documento profissional solicitado.</p>
 
 <form id="pedidoForm">
-
 <h2>1. Dados pessoais</h2>
-
-<label>Nome completo *</label>
-<input type="text" name="nome" required>
-
+<label>Nome completo *</label><input type="text" name="nome" required>
 <div class="grid">
-<div>
-<label>Data de nascimento</label>
-<input type="date" name="nascimento">
+<div><label>Data de nascimento</label><input type="date" name="nascimento"></div>
+<div><label>Nacionalidade</label><input type="text" name="nacionalidade"></div>
 </div>
-<div>
-<label>Nacionalidade</label>
-<input type="text" name="nacionalidade">
-</div>
-</div>
-
-<label>Província e cidade *</label>
-<input type="text" name="localidade" required>
-
+<label>Província e cidade *</label><input type="text" name="localidade" required>
 <div class="grid">
-<div>
-<label>Telefone / WhatsApp *</label>
-<input type="tel" name="telefone" required>
-</div>
-<div>
-<label>E-mail</label>
-<input type="email" name="email">
-</div>
+<div><label>Telefone / WhatsApp *</label><input type="tel" name="telefone" required></div>
+<div><label>E-mail</label><input type="email" name="email"></div>
 </div>
 
 <h2>2. Objectivo profissional</h2>
-
-<label>Área profissional pretendida *</label>
-<input type="text" name="area" required>
-
-<label>Cargo ou função pretendida</label>
-<input type="text" name="cargo">
-
-<label>Empresa ou instituição a que pretende candidatar-se</label>
-<input type="text" name="empresa_vaga">
-
+<label>Área profissional pretendida *</label><input type="text" name="area" required>
+<label>Cargo ou função pretendida</label><input type="text" name="cargo">
+<label>Empresa ou instituição a que pretende candidatar-se</label><input type="text" name="empresa_vaga">
 <label>Disponibilidade para trabalhar</label>
 <select name="disponibilidade">
-<option value="">Seleccione</option>
-<option>Imediata</option>
-<option>Dentro de 15 dias</option>
-<option>Dentro de 30 dias</option>
-<option>A combinar</option>
+<option value="">Seleccione</option><option>Imediata</option><option>Dentro de 15 dias</option><option>Dentro de 30 dias</option><option>A combinar</option>
 </select>
 
 <h2>3. Formação académica</h2>
-
 <label>Nível académico *</label>
 <select name="escolaridade" required>
-<option value="">Seleccione</option>
-<option>Ensino Primário</option>
-<option>10ª classe</option>
-<option>12ª classe</option>
-<option>Técnico Médio</option>
-<option>Licenciatura</option>
-<option>Mestrado</option>
-<option>Doutoramento</option>
-<option>Outro</option>
+<option value="">Seleccione</option><option>Ensino Primário</option><option>10ª classe</option><option>12ª classe</option><option>Técnico Médio</option><option>Licenciatura</option><option>Mestrado</option><option>Doutoramento</option><option>Outro</option>
 </select>
-
-<label>Instituição de ensino</label>
-<input type="text" name="instituicao">
-
-<label>Curso ou área de formação</label>
-<input type="text" name="curso">
-
-<label>Ano de conclusão ou período de frequência</label>
-<input type="text" name="ano_formacao">
+<label>Instituição de ensino</label><input type="text" name="instituicao">
+<label>Curso ou área de formação</label><input type="text" name="curso">
+<label>Ano de conclusão ou período de frequência</label><input type="text" name="ano_formacao">
 
 <h2>4. Experiência profissional</h2>
-
-<label>Empresa onde trabalhou</label>
-<input type="text" name="empresa1">
-
-<label>Cargo ocupado</label>
-<input type="text" name="cargo1">
-
-<label>Período de trabalho</label>
-<input type="text" name="periodo1" placeholder="Ex.: Janeiro 2022 a Dezembro 2025">
-
-<label>Principais responsabilidades e actividades</label>
-<textarea name="responsabilidades" rows="4"></textarea>
-
-<label>Outras experiências profissionais</label>
-<textarea name="outras_experiencias" rows="4" placeholder="Se não tiver experiência, indique aqui."></textarea>
+<label>Empresa onde trabalhou</label><input type="text" name="empresa1">
+<label>Cargo ocupado</label><input type="text" name="cargo1">
+<label>Período de trabalho</label><input type="text" name="periodo1" placeholder="Ex.: Janeiro 2022 a Dezembro 2025">
+<label>Principais responsabilidades e actividades</label><textarea name="responsabilidades" rows="4"></textarea>
+<label>Outras experiências profissionais</label><textarea name="outras_experiencias" rows="4" placeholder="Se não tiver experiência, indique aqui."></textarea>
 
 <h2>5. Competências e conhecimentos</h2>
-
-<label>Competências técnicas e profissionais</label>
-<textarea name="competencias" rows="3"></textarea>
-
-<label>Conhecimentos de informática</label>
-<textarea name="informatica" rows="3"></textarea>
-
-<label>Idiomas e nível de domínio</label>
-<textarea name="idiomas" rows="3" placeholder="Ex.: Português - Excelente; Inglês - Básico"></textarea>
+<label>Competências técnicas e profissionais</label><textarea name="competencias" rows="3"></textarea>
+<label>Conhecimentos de informática</label><textarea name="informatica" rows="3"></textarea>
+<label>Idiomas e nível de domínio</label><textarea name="idiomas" rows="3" placeholder="Ex.: Português - Excelente; Inglês - Básico"></textarea>
 
 <h2>6. Cursos e certificados</h2>
-
-<label>Formações, cursos e certificados</label>
-<textarea name="cursos" rows="3"></textarea>
+<label>Formações, cursos e certificados</label><textarea name="cursos" rows="3"></textarea>
 
 <h2>7. Referências profissionais</h2>
-
-<label>Nome, empresa, cargo e contacto de referência (opcional)</label>
-<textarea name="referencias" rows="3"></textarea>
+<label>Nome, empresa, cargo e contacto de referência (opcional)</label><textarea name="referencias" rows="3"></textarea>
 <p class="nota">Inclua apenas contactos de pessoas que autorizaram a partilha dos seus dados.</p>
 
 <h2>8. Serviço e preço</h2>
-
 <label>Serviço pretendido *</label>
 <select name="servico" id="servico" required>
 <option value="">Seleccione um serviço</option>
@@ -162,59 +93,34 @@ button:disabled{opacity:.6;cursor:wait}
 <option value="Actualização de CV" data-preco="150">Actualização de CV - 150 MT</option>
 <option value="CV + Carta" data-preco="350">CV + Carta - 350 MT</option>
 </select>
-
 <div class="preco-box" aria-live="polite">
 <p>Preço do serviço seleccionado:</p>
 <strong id="preco">Seleccione um serviço</strong>
 <input type="hidden" name="preco" id="precoCampo">
 </div>
-
 <label>Idioma do documento *</label>
 <select name="idioma" required>
-<option value="">Seleccione</option>
-<option>Português</option>
-<option>Inglês</option>
-<option>Português e Inglês</option>
+<option value="">Seleccione</option><option>Português</option><option>Inglês</option><option>Português e Inglês</option>
 </select>
 
 <h2>9. Entrega e informações adicionais</h2>
-
 <label>Como prefere receber o documento?</label>
-<select name="entrega">
-<option>WhatsApp</option>
-<option>E-mail</option>
-<option>WhatsApp e E-mail</option>
-</select>
-
+<select name="entrega"><option>WhatsApp</option><option>E-mail</option><option>WhatsApp e E-mail</option></select>
 <label>Informações adicionais</label>
-<textarea name="adicionais" rows="4" placeholder="Escreva outras informações importantes para a preparação do seu documento."></textarea>
-
+<textarea name="adicionais" rows="4" maxlength="2000" placeholder="Escreva outras informações importantes para a preparação do seu documento."></textarea>
 <label style="font-weight:normal">
 <input type="checkbox" name="consentimento" value="Autorizado" required style="width:auto">
-Autorizo o Cadete Business Center a utilizar os dados fornecidos para preparar o serviço solicitado.
+Autorizo o Cadete Business Center a utilizar os dados fornecidos para preparar o serviço solicitado. Aceito que sejam guardados numa base de dados e enviados por e-mail.
 </label>
-
-<p class="nota">
-O envio deste formulário não confirma o pagamento. O pedido será analisado e entraremos em contacto para dar seguimento ao atendimento.
-</p>
-
+<p class="nota">O envio deste formulário não confirma o pagamento. O pagamento é efectuado antes do início do trabalho. O pedido será analisado e entraremos em contacto para dar seguimento ao atendimento.</p>
 <button type="submit" id="enviar">ENVIAR PEDIDO</button>
 <div id="resultado" role="status"></div>
-
 </form>
-
-<a class="whatsapp" href="https://wa.me/258845058349" target="_blank" rel="noopener">
-Contactar pelo WhatsApp
-</a>
-
+<a class="whatsapp" href="https://wa.me/258845058349" target="_blank" rel="noopener">Contactar pelo WhatsApp</a>
 </div>
 
-
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
 <script>
-emailjs.init({publicKey:"p6OmfxltR6p4bjjtW"});
-
 const SUPABASE_URL = "https://diwmnojtsfpwhdwyukua.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zRshcSwnP8FtHnSMdqKSgw_4DdVsQO2";
 
@@ -226,159 +132,103 @@ const botao = document.getElementById("enviar");
 const resultado = document.getElementById("resultado");
 
 servico.addEventListener("change", function() {
-    const opcao = servico.options[servico.selectedIndex];
-    const valor = opcao.getAttribute("data-preco");
+  const valor = servico.options[servico.selectedIndex].getAttribute("data-preco");
+  preco.textContent = valor ? valor + " MT" : "Seleccione um serviço";
+  precoCampo.value = valor ? valor + " MT" : "";
+});
 
-    if (valor) {
-        preco.textContent = valor + " MT";
-        precoCampo.value = valor + " MT";
-    } else {
-        preco.textContent = "Seleccione um serviço";
-        precoCampo.value = "";
-    }
+formulario.entrega.addEventListener("change", function() {
+  formulario.email.required = this.value.includes("E-mail");
 });
 
 formulario.addEventListener("submit", async function(event) {
-    event.preventDefault();
+  event.preventDefault();
+  if (!formulario.reportValidity()) return;
 
-    if (!formulario.reportValidity()) return;
+  const dados = new FormData(formulario);
+  const nome = dados.get("nome");
+  const telefone = dados.get("telefone");
+  const email = dados.get("email") || null;
+  const servicoSelecionado = dados.get("servico");
+  const adicionais = dados.get("adicionais") || "";
 
-    const dados = new FormData(formulario);
+  const campos = [
+    ["Nome completo","nome"],["Data de nascimento","nascimento"],["Nacionalidade","nacionalidade"],
+    ["Localização","localidade"],["Telefone/WhatsApp","telefone"],["E-mail","email"],
+    ["Área profissional pretendida","area"],["Cargo pretendido","cargo"],["Empresa/vaga","empresa_vaga"],
+    ["Disponibilidade","disponibilidade"],["Escolaridade","escolaridade"],["Instituição de ensino","instituicao"],
+    ["Curso","curso"],["Ano de formação","ano_formacao"],["Empresa anterior","empresa1"],
+    ["Cargo anterior","cargo1"],["Período de trabalho","periodo1"],["Responsabilidades","responsabilidades"],
+    ["Outras experiências","outras_experiencias"],["Competências","competencias"],["Informática","informatica"],
+    ["Idiomas","idiomas"],["Cursos e certificados","cursos"],["Referências autorizadas","referencias"],
+    ["Serviço solicitado","servico"],["Preço","preco"],["Idioma do documento","idioma"],
+    ["Forma de entrega","entrega"],["Informações adicionais","adicionais"],["Consentimento","consentimento"]
+  ];
 
-    const nome = dados.get("nome");
-    const telefone = dados.get("telefone");
-    const email = dados.get("email") || null;
-    const servicoSelecionado = dados.get("servico");
-    const adicionais = dados.get("adicionais") || "";
+  const parametros = {
+    nome: nome,
+    email: email || "cadetebusiness.c@gmail.com",
+    whatsapp: telefone,
+    servico: servicoSelecionado,
+    data: new Date().toLocaleString("pt-PT", {
+      day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: false,
+      timeZone: "Africa/Maputo"
+    }),
+    mensagem: campos.map(([titulo, chave]) =>
+      titulo + ": " + (dados.get(chave) || "Não informado")
+    ).join("\n")
+  };
 
-    if (adicionais.length > 2000) {
-        resultado.textContent = "As informações adicionais não podem ultrapassar 2000 caracteres.";
-        resultado.style.color = "red";
-        return;
-    }
+  botao.disabled = true;
+  botao.textContent = "A ENVIAR PEDIDO...";
+  resultado.textContent = "A registar o seu pedido. Aguarde, por favor.";
+  resultado.style.color = "#123c70";
 
-    const dadosCandidato = Object.fromEntries(dados.entries());
+  // Primeiro: guardar o pedido na Supabase
+  try {
+    const resposta = await fetch(SUPABASE_URL + "/rest/v1/rpc/enviar_solicitacao_cv", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        p_nome_completo: nome,
+        p_telefone: telefone,
+        p_tipo_servico: servicoSelecionado,
+        p_email: email,
+        p_dados_candidato: Object.fromEntries(dados.entries()),
+        p_observacoes: adicionais
+      })
+    });
+    if (!resposta.ok) throw new Error(await resposta.text());
+  } catch (erro) {
+    console.error("Erro Supabase:", erro);
+    resultado.textContent = "Não foi possível registar o pedido. Verifique a ligação e tente novamente.";
+    resultado.style.color = "red";
+    botao.disabled = false;
+    botao.textContent = "ENVIAR PEDIDO";
+    return;
+  }
 
-    const campos = [
-        ["Nome completo","nome"],
-        ["Data de nascimento","nascimento"],
-        ["Nacionalidade","nacionalidade"],
-        ["Localização","localidade"],
-        ["Telefone/WhatsApp","telefone"],
-        ["E-mail","email"],
-        ["Área profissional pretendida","area"],
-        ["Cargo pretendido","cargo"],
-        ["Empresa/vaga","empresa_vaga"],
-        ["Disponibilidade","disponibilidade"],
-        ["Escolaridade","escolaridade"],
-        ["Instituição de ensino","instituicao"],
-        ["Curso","curso"],
-        ["Ano de formação","ano_formacao"],
-        ["Empresa anterior","empresa1"],
-        ["Cargo anterior","cargo1"],
-        ["Período de trabalho","periodo1"],
-        ["Responsabilidades","responsabilidades"],
-        ["Outras experiências","outras_experiencias"],
-        ["Competências","competencias"],
-        ["Informática","informatica"],
-        ["Idiomas","idiomas"],
-        ["Cursos e certificados","cursos"],
-        ["Referências autorizadas","referencias"],
-        ["Serviço solicitado","servico"],
-        ["Preço","preco"],
-        ["Idioma do documento","idioma"],
-        ["Forma de entrega","entrega"],
-        ["Informações adicionais","adicionais"],
-        ["Consentimento","consentimento"]
-    ];
+  // Segundo: enviar a notificação por e-mail
+  resultado.textContent = "Pedido registado! A enviar a notificação por e-mail...";
+  try {
+    await emailjs.send("service_izfip23", "template_nmu1h4j", parametros,
+      {publicKey: "p6OmfxltR6p4bjjtW"});
+  } catch (erro) {
+    console.error("Erro EmailJS:", erro);
+    resultado.textContent = "O seu pedido foi registado com sucesso, mas a notificação por e-mail não foi enviada. Não submeta novamente. Entraremos em contacto.";
+    resultado.style.color = "#a65c00";
+    botao.textContent = "PEDIDO REGISTADO";
+    return;
+  }
 
-    const mensagem = campos.map(([titulo, chave]) =>
-        titulo + ": " + (dados.get(chave) || "Não informado")
-    ).join("\n");
-
-    const parametros = {
-        nome: nome,
-        email: email || "sofalink.beira@gmail.com",
-        whatsapp: telefone,
-        servico: servicoSelecionado,
-        data: new Date().toLocaleString("pt-PT", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Africa/Maputo"
-}),
-        mensagem: mensagem
-    };
-
-    botao.disabled = true;
-    botao.textContent = "A ENVIAR PEDIDO...";
-    resultado.textContent = "A registar o seu pedido. Aguarde, por favor.";
-    resultado.style.color = "#123c70";
-
-    // Primeiro: guardar o pedido na Supabase
-    try {
-        const resposta = await fetch(
-            SUPABASE_URL + "/rest/v1/rpc/enviar_solicitacao_cv",
-            {
-                method: "POST",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": "Bearer " + SUPABASE_KEY,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    p_nome_completo: nome,
-                    p_telefone: telefone,
-                    p_tipo_servico: servicoSelecionado,
-                    p_email: email,
-                    p_dados_candidato: dadosCandidato,
-                    p_observacoes: adicionais
-                })
-            }
-        );
-
-        if (!resposta.ok) {
-            const erro = await resposta.text();
-            throw new Error(erro);
-        }
-
-    } catch (erro) {
-        console.error("Erro Supabase:", erro);
-        resultado.textContent = "Não foi possível registar o pedido. Verifique a ligação e tente novamente.";
-        resultado.style.color = "red";
-        botao.disabled = false;
-        botao.textContent = "ENVIAR PEDIDO";
-        return;
-    }
-
-    // Segundo: enviar a notificação por e-mail
-resultado.textContent = "Pedido registado! A enviar a notificação por e-mail...";
-
-try {
-    await emailjs.send(
- "service_izfip23",
- "template_nmu1h4j",
- parametros
-);
-
-    } catch (erro) {
-       console.error("Erro EmailJS status:", erro.status);
-       console.error("Erro EmailJS resposta:", erro.text);
-        resultado.textContent =
-            "O seu pedido foi registado com sucesso, mas a notificação por e-mail não foi enviada. Não submeta novamente. Entraremos em contacto.";
-        resultado.style.color = "#a65c00";
-        botao.textContent = "PEDIDO REGISTADO";
-        return;
-    }
-
-    // Terceiro: encaminhar para a página de confirmação
-    window.location.href =
-        "https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
+  // Terceiro: página de confirmação
+  window.location.href = "https://cadetetours-ai.github.io/Cadete-Business-Center/obrigado.html";
 });
 </script>
-
 </body>
 </html>
